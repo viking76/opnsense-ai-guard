@@ -6,7 +6,8 @@ Projet d’ISO OPNsense/FreeBSD sur mesure pour appliance x86_64 : pare-feu, Sur
 
 - [Spécification V1](docs/SPEC.md)
 - [Contraintes de build](docs/BUILD.md)
+- [Plan d’implémentation Spec Kit](specs/001-opnsense-ai-guard/plan.md)
 
 ## Statut
 
-Socle documentaire initial. Aucun code applicatif ou de build n’est encore implémenté.
+Socle documentaire initial avec spécification et plan Spec Kit. Aucun code applicatif ou de build n’est encore implémenté.
