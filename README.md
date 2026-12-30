@@ -1,2 +1,12 @@
 # opnsense-ai-guard
-Projet d’ISO OPNsense/FreeBSD sur mesure pour appliance x86_64 : pare-feu, Suricata IDS/IPS et IA locale légère pour la détection d’anomalies et l’analyse des alertes, avec validation humaine
+
+Projet d’ISO OPNsense/FreeBSD sur mesure pour appliance x86_64 : pare-feu, Suricata IDS/IPS et IA locale légère pour la détection d’anomalies et l’analyse des alertes, avec validation humaine.
+
+## Documentation
+
+- [Spécification V1](docs/SPEC.md)
+- [Contraintes de build](docs/BUILD.md)
+
+## Statut
+
+Socle documentaire initial. Aucun code applicatif ou de build n’est encore implémenté.
