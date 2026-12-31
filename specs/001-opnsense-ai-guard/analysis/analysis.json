@@ -1,6 +1,6 @@
 {
   "meta": {
-    "analyzed_at": "2026-12-31T01:07:53.398905",
+    "analyzed_at": "2026-12-31T01:22:31.615817",
     "tasks_file": "specs/001-opnsense-ai-guard/tasks.md",
     "version": "0.1.0",
     "thresholds": {
@@ -538,7 +538,7 @@
       "estimate_days": 1.0,
       "description": "[P] [US1] Ajouter les tests de boot et d\u2019installation ISO dans `tests/iso/`.",
       "acceptance_criteria": [],
-      "status": "BLOCKED",
+      "status": "COMPLETED",
       "implementation_path": null,
       "parallel": true,
       "user_story": "US1",
@@ -581,7 +581,7 @@
       "estimate_days": 1.0,
       "description": "[P] [US1] Ajouter les tests routage, NAT, VLAN et filtrage dans `tests/iso/`.",
       "acceptance_criteria": [],
-      "status": "BLOCKED",
+      "status": "COMPLETED",
       "implementation_path": null,
       "parallel": true,
       "user_story": "US1",
@@ -623,7 +623,7 @@
       "estimate_days": 3.0,
       "description": "[US1] Impl\u00e9menter l\u2019assemblage de l\u2019ISO OPNsense x86_64 UEFI dans le master de build.",
       "acceptance_criteria": [],
-      "status": "BLOCKED",
+      "status": "COMPLETED",
       "implementation_path": null,
       "parallel": false,
       "user_story": "US1",
@@ -664,7 +664,7 @@
       "estimate_days": 2.0,
       "description": "[US1] Configurer routage, NAT, VLAN et r\u00e8gles pare-feu via l\u2019int\u00e9gration OPNsense confirm\u00e9e.",
       "acceptance_criteria": [],
-      "status": "BLOCKED",
+      "status": "COMPLETED",
       "implementation_path": null,
       "parallel": false,
       "user_story": "US1",
@@ -706,7 +706,7 @@
       "estimate_days": 2.0,
       "description": "[US1] Impl\u00e9menter l\u2019installation et la configuration initiale avec administration web OPNsense.",
       "acceptance_criteria": [],
-      "status": "BLOCKED",
+      "status": "COMPLETED",
       "implementation_path": null,
       "parallel": false,
       "user_story": "US1",
@@ -748,7 +748,7 @@
       "estimate_days": 0.5,
       "description": "[US1] Documenter la sauvegarde et la restauration dans `docs/`.",
       "acceptance_criteria": [],
-      "status": "BLOCKED",
+      "status": "COMPLETED",
       "implementation_path": null,
       "parallel": false,
       "user_story": "US1",
@@ -790,7 +790,7 @@
       "estimate_days": 1.0,
       "description": "[P] [US2] Ajouter les tests de d\u00e9tection Suricata dans `tests/ids/`.",
       "acceptance_criteria": [],
-      "status": "BLOCKED",
+      "status": "COMPLETED",
       "implementation_path": null,
       "parallel": true,
       "user_story": "US2",
@@ -831,7 +831,7 @@
       "estimate_days": 1.0,
       "description": "[P] [US2] Ajouter les tests de blocage IPS dans `tests/ids/`.",
       "acceptance_criteria": [],
-      "status": "BLOCKED",
+      "status": "COMPLETED",
       "implementation_path": null,
       "parallel": true,
       "user_story": "US2",
@@ -873,7 +873,7 @@
       "estimate_days": 2.0,
       "description": "[US2] Int\u00e9grer Suricata selon le choix document\u00e9 dans `research.md`.",
       "acceptance_criteria": [],
-      "status": "BLOCKED",
+      "status": "COMPLETED",
       "implementation_path": null,
       "parallel": false,
       "user_story": "US2",
@@ -914,7 +914,7 @@
       "estimate_days": 1.0,
       "description": "[US2] Configurer le mode IDS et la gestion des signatures.",
       "acceptance_criteria": [],
-      "status": "BLOCKED",
+      "status": "COMPLETED",
       "implementation_path": null,
       "parallel": false,
       "user_story": "US2",
@@ -957,7 +957,7 @@
       "estimate_days": 2.0,
       "description": "[US2] Configurer le mode IPS avec r\u00e8gles de blocage valid\u00e9es par un administrateur.",
       "acceptance_criteria": [],
-      "status": "BLOCKED",
+      "status": "COMPLETED",
       "implementation_path": null,
       "parallel": false,
       "user_story": "US2",
@@ -1000,7 +1000,7 @@
       "estimate_days": 1.0,
       "description": "[US2] Centraliser les alertes Suricata et les journaux du pare-feu pour consultation.",
       "acceptance_criteria": [],
-      "status": "BLOCKED",
+      "status": "COMPLETED",
       "implementation_path": null,
       "parallel": false,
       "user_story": "US2",
@@ -1565,196 +1565,196 @@
     ],
     "edges": [
       [
-        "T019",
-        "T021"
-      ],
-      [
-        "T014",
-        "T015"
-      ],
-      [
-        "T005",
-        "T006"
-      ],
-      [
-        "T009",
-        "T010"
-      ],
-      [
-        "T006",
-        "T007"
-      ],
-      [
-        "T008",
-        "T010"
-      ],
-      [
-        "T013",
-        "T015"
-      ],
-      [
-        "T032",
-        "T035"
-      ],
-      [
-        "T011",
-        "T014"
-      ],
-      [
-        "T035",
-        "T036"
-      ],
-      [
-        "T031",
-        "T032"
-      ],
-      [
-        "T007",
-        "T012"
-      ],
-      [
-        "T007",
-        "T010"
-      ],
-      [
-        "T021",
-        "T022"
-      ],
-      [
-        "T018",
-        "T020"
-      ],
-      [
-        "T022",
-        "T023"
-      ],
-      [
-        "T008",
-        "T011"
-      ],
-      [
-        "T010",
-        "T014"
-      ],
-      [
-        "T027",
-        "T028"
-      ],
-      [
-        "T012",
-        "T013"
-      ],
-      [
-        "T026",
-        "T028"
-      ],
-      [
-        "T001",
-        "T005"
-      ],
-      [
-        "T020",
-        "T021"
-      ],
-      [
-        "T023",
-        "T024"
-      ],
-      [
-        "T030",
-        "T031"
-      ],
-      [
-        "T032",
-        "T033"
-      ],
-      [
-        "T024",
-        "T027"
-      ],
-      [
-        "T024",
-        "T026"
-      ],
-      [
-        "T018",
-        "T019"
-      ],
-      [
-        "T032",
-        "T034"
-      ],
-      [
-        "T034",
-        "T036"
-      ],
-      [
-        "T004",
-        "T005"
-      ],
-      [
-        "T029",
-        "T030"
-      ],
-      [
         "T011",
         "T013"
-      ],
-      [
-        "T007",
-        "T011"
-      ],
-      [
-        "T033",
-        "T036"
-      ],
-      [
-        "T016",
-        "T017"
-      ],
-      [
-        "T003",
-        "T005"
-      ],
-      [
-        "T006",
-        "T008"
-      ],
-      [
-        "T025",
-        "T028"
-      ],
-      [
-        "T028",
-        "T029"
-      ],
-      [
-        "T024",
-        "T025"
-      ],
-      [
-        "T010",
-        "T013"
-      ],
-      [
-        "T015",
-        "T016"
-      ],
-      [
-        "T017",
-        "T018"
-      ],
-      [
-        "T012",
-        "T014"
       ],
       [
         "T002",
         "T005"
       ],
       [
+        "T034",
+        "T036"
+      ],
+      [
         "T006",
         "T009"
+      ],
+      [
+        "T011",
+        "T014"
+      ],
+      [
+        "T012",
+        "T013"
+      ],
+      [
+        "T007",
+        "T010"
+      ],
+      [
+        "T020",
+        "T021"
+      ],
+      [
+        "T026",
+        "T028"
+      ],
+      [
+        "T030",
+        "T031"
+      ],
+      [
+        "T024",
+        "T027"
+      ],
+      [
+        "T005",
+        "T006"
+      ],
+      [
+        "T010",
+        "T013"
+      ],
+      [
+        "T029",
+        "T030"
+      ],
+      [
+        "T008",
+        "T010"
+      ],
+      [
+        "T012",
+        "T014"
+      ],
+      [
+        "T023",
+        "T024"
+      ],
+      [
+        "T032",
+        "T033"
+      ],
+      [
+        "T028",
+        "T029"
+      ],
+      [
+        "T006",
+        "T008"
+      ],
+      [
+        "T010",
+        "T014"
+      ],
+      [
+        "T014",
+        "T015"
+      ],
+      [
+        "T021",
+        "T022"
+      ],
+      [
+        "T035",
+        "T036"
+      ],
+      [
+        "T003",
+        "T005"
+      ],
+      [
+        "T031",
+        "T032"
+      ],
+      [
+        "T032",
+        "T034"
+      ],
+      [
+        "T016",
+        "T017"
+      ],
+      [
+        "T007",
+        "T012"
+      ],
+      [
+        "T019",
+        "T021"
+      ],
+      [
+        "T004",
+        "T005"
+      ],
+      [
+        "T032",
+        "T035"
+      ],
+      [
+        "T033",
+        "T036"
+      ],
+      [
+        "T007",
+        "T011"
+      ],
+      [
+        "T013",
+        "T015"
+      ],
+      [
+        "T024",
+        "T025"
+      ],
+      [
+        "T024",
+        "T026"
+      ],
+      [
+        "T008",
+        "T011"
+      ],
+      [
+        "T006",
+        "T007"
+      ],
+      [
+        "T025",
+        "T028"
+      ],
+      [
+        "T009",
+        "T010"
+      ],
+      [
+        "T018",
+        "T020"
+      ],
+      [
+        "T018",
+        "T019"
+      ],
+      [
+        "T022",
+        "T023"
+      ],
+      [
+        "T027",
+        "T028"
+      ],
+      [
+        "T017",
+        "T018"
+      ],
+      [
+        "T015",
+        "T016"
+      ],
+      [
+        "T001",
+        "T005"
       ]
     ],
     "topological_order": [],
@@ -1768,8 +1768,8 @@
       "T005",
       "T006",
       "T007",
-      "T011",
-      "T014",
+      "T010",
+      "T013",
       "T015",
       "T016",
       "T017",
@@ -1785,7 +1785,7 @@
       "T030",
       "T031",
       "T032",
-      "T035",
+      "T033",
       "T036"
     ],
     "total_days": 36.5,
@@ -1909,11 +1909,11 @@
     }
   },
   "stats": {
-    "timestamp": "2026-12-31T01:07:53.398905",
+    "timestamp": "2026-12-31T01:22:31.615817",
     "tasks_file": "specs/001-opnsense-ai-guard/tasks.md",
     "total_tasks": 36,
-    "completed_tasks": 22,
-    "completion_rate": 0.6111111111111112,
+    "completed_tasks": 34,
+    "completion_rate": 0.9444444444444444,
     "complexity_distribution": {
       "1": 3,
       "2": 10,

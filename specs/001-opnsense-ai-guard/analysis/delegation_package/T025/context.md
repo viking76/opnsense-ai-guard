@@ -5,4 +5,4 @@
 
 ## Acceptance Criteria
 
-## Total Estimated Tokens: 532
+## Total Estimated Tokens: 1521

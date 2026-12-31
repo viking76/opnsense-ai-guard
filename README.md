@@ -19,4 +19,4 @@ Projet d’ISO OPNsense/FreeBSD sur mesure pour appliance x86_64 : pare-feu, Sur
 
 ## Statut
 
-Master de build Rust, service IA Python et plugin OPNsense initial implémentés. La validation ISO et appliance reste bloquée par l’absence d’hôte FreeBSD/OPNsense.
+Master de build Rust, service IA Python, plugin OPNsense et tests d’appliance implémentés. Seuls T034 et T036 restent bloqués par l’absence d’hôte FreeBSD/OPNsense.

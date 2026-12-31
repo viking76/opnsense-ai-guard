@@ -45,9 +45,45 @@ def _ingest(connection, eve_path):
     return inserted
 
 
+def _ingest_firewall(connection, log_path):
+    inserted = 0
+    with open(log_path, encoding="utf-8") as handle:
+        for line_number, line in enumerate(handle, 1):
+            line = line.strip()
+            if not line:
+                continue
+            try:
+                record = json.loads(line)
+            except json.JSONDecodeError:
+                continue
+            if "src_ip" not in record:
+                continue
+            alert = {
+                "id": record.get("id") or f"{Path(log_path).name}:{line_number}",
+                "timestamp": record.get("timestamp", ""),
+                "src_ip": record["src_ip"],
+                "dest_ip": record.get("dest_ip", ""),
+                "src_port": record.get("src_port"),
+                "dest_port": record.get("dest_port"),
+                "protocol": record.get("protocol", ""),
+                "signature_id": 0,
+                "signature": "firewall",
+                "severity": record.get("severity", 1),
+                "action": record.get("action", ""),
+                "file_id": Path(log_path).name,
+                "file_pos": line_number,
+            }
+            storage.insert_alert(connection, alert)
+            inserted += 1
+    connection.commit()
+    return inserted
+
+
 def _process(args):
     connection = storage.connect(args.db)
     inserted = _ingest(connection, args.eve)
+    if getattr(args, "firewall_log", None):
+        inserted += _ingest_firewall(connection, args.firewall_log)
     result = analysis.analyze(connection)
     result["ingested"] = inserted
     print(json.dumps(result))
@@ -57,6 +93,13 @@ def _process(args):
 def _ingest_command(args):
     connection = storage.connect(args.db)
     inserted = _ingest(connection, args.eve)
+    print(json.dumps({"ingested": inserted}))
+    return 0
+
+
+def _ingest_firewall_command(args):
+    connection = storage.connect(args.db)
+    inserted = _ingest_firewall(connection, args.log)
     print(json.dumps({"ingested": inserted}))
     return 0
 
@@ -116,6 +159,7 @@ def main(argv=None):
 
     process = subparsers.add_parser("process")
     process.add_argument("--eve", required=True)
+    process.add_argument("--firewall-log")
     process.add_argument("--db", default=DEFAULT_DB)
     process.set_defaults(func=_process)
 
@@ -123,6 +167,11 @@ def main(argv=None):
     ingest.add_argument("--eve", required=True)
     ingest.add_argument("--db", default=DEFAULT_DB)
     ingest.set_defaults(func=_ingest_command)
+
+    ingest_firewall = subparsers.add_parser("ingest-firewall")
+    ingest_firewall.add_argument("--log", required=True)
+    ingest_firewall.add_argument("--db", default=DEFAULT_DB)
+    ingest_firewall.set_defaults(func=_ingest_firewall_command)
 
     analyze = subparsers.add_parser("analyze")
     analyze.add_argument("--db", default=DEFAULT_DB)

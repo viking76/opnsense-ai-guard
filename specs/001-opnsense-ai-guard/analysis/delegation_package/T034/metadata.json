@@ -6,7 +6,7 @@
   "estimate_days": 1.0,
   "complexity": 3,
   "est_loc": 110,
-  "context_tokens": 1739,
+  "context_tokens": 2154,
   "delegable": true,
   "dependencies": [
     "T032"

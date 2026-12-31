@@ -97,8 +97,8 @@ tests/                   # Suites de tests par domaine
 ### Phase 3 — Implementation (logiciel terminé, validation appliance bloquée)
 
 - Foundation T006 à T012 terminée.
-- Service IA Python et plugin OPNsense implémentés (T025 à T033 et T035).
-- Validation ISO/appliance bloquée pour T013 à T024, T034 et T036 : hôte FreeBSD/OPNsense requis.
+- User Stories 1 à 3 implémentées (T013 à T033 et T035), avec tests d’appliance prêts.
+- Seuls T034 et T036 restent bloqués : mesure sur appliance et validation finale nécessitent un hôte FreeBSD/OPNsense.
 
 ## Complexity Tracking
 

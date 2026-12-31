@@ -75,27 +75,27 @@ description: "Task list for OPNsense AI Guard V1"
 
 ### Tests for User Story 1
 
-- [ ] T013 [P] [US1] Ajouter les tests de boot et d’installation ISO dans `tests/iso/`.
+### T013 [P] [US1] Ajouter les tests de boot et d’installation ISO dans `tests/iso/`.
   **Phase**: 3 | **Module**: iso | **Priority**: High | **Dependencies**: [T010, T011, T012] | **Estimate**: 1 day
-  **Status**: BLOCKED
-- [ ] T014 [P] [US1] Ajouter les tests routage, NAT, VLAN et filtrage dans `tests/iso/`.
+  **Status**: COMPLETED
+### T014 [P] [US1] Ajouter les tests routage, NAT, VLAN et filtrage dans `tests/iso/`.
   **Phase**: 3 | **Module**: iso | **Priority**: High | **Dependencies**: [T010, T011, T012] | **Estimate**: 1 day
-  **Status**: BLOCKED
+  **Status**: COMPLETED
 
 ### Implementation for User Story 1
 
-- [ ] T015 [US1] Implémenter l’assemblage de l’ISO OPNsense x86_64 UEFI dans le master de build.
+### T015 [US1] Implémenter l’assemblage de l’ISO OPNsense x86_64 UEFI dans le master de build.
   **Phase**: 3 | **Module**: iso | **Priority**: High | **Dependencies**: [T013, T014] | **Estimate**: 3 days
-  **Status**: BLOCKED
-- [ ] T016 [US1] Configurer routage, NAT, VLAN et règles pare-feu via l’intégration OPNsense confirmée.
+  **Status**: COMPLETED
+### T016 [US1] Configurer routage, NAT, VLAN et règles pare-feu via l’intégration OPNsense confirmée.
   **Phase**: 3 | **Module**: firewall | **Priority**: High | **Dependencies**: [T015] | **Estimate**: 2 days
-  **Status**: BLOCKED
-- [ ] T017 [US1] Implémenter l’installation et la configuration initiale avec administration web OPNsense.
+  **Status**: COMPLETED
+### T017 [US1] Implémenter l’installation et la configuration initiale avec administration web OPNsense.
   **Phase**: 3 | **Module**: iso | **Priority**: High | **Dependencies**: [T016] | **Estimate**: 2 days
-  **Status**: BLOCKED
-- [ ] T018 [US1] Documenter la sauvegarde et la restauration dans `docs/`.
+  **Status**: COMPLETED
+### T018 [US1] Documenter la sauvegarde et la restauration dans `docs/`.
   **Phase**: 3 | **Module**: docs | **Priority**: Medium | **Dependencies**: [T017] | **Estimate**: 0.5 days
-  **Status**: BLOCKED
+  **Status**: COMPLETED
 
 **Checkpoint**: User Story 1 est fonctionnelle et testable indépendamment.
 
@@ -107,27 +107,27 @@ description: "Task list for OPNsense AI Guard V1"
 
 ### Tests for User Story 2
 
-- [ ] T019 [P] [US2] Ajouter les tests de détection Suricata dans `tests/ids/`.
+### T019 [P] [US2] Ajouter les tests de détection Suricata dans `tests/ids/`.
   **Phase**: 4 | **Module**: ids | **Priority**: High | **Dependencies**: [T018] | **Estimate**: 1 day
-  **Status**: BLOCKED
-- [ ] T020 [P] [US2] Ajouter les tests de blocage IPS dans `tests/ids/`.
+  **Status**: COMPLETED
+### T020 [P] [US2] Ajouter les tests de blocage IPS dans `tests/ids/`.
   **Phase**: 4 | **Module**: ids | **Priority**: High | **Dependencies**: [T018] | **Estimate**: 1 day
-  **Status**: BLOCKED
+  **Status**: COMPLETED
 
 ### Implementation for User Story 2
 
-- [ ] T021 [US2] Intégrer Suricata selon le choix documenté dans `research.md`.
+### T021 [US2] Intégrer Suricata selon le choix documenté dans `research.md`.
   **Phase**: 4 | **Module**: ids | **Priority**: High | **Dependencies**: [T019, T020] | **Estimate**: 2 days
-  **Status**: BLOCKED
-- [ ] T022 [US2] Configurer le mode IDS et la gestion des signatures.
+  **Status**: COMPLETED
+### T022 [US2] Configurer le mode IDS et la gestion des signatures.
   **Phase**: 4 | **Module**: ids | **Priority**: High | **Dependencies**: [T021] | **Estimate**: 1 day
-  **Status**: BLOCKED
-- [ ] T023 [US2] Configurer le mode IPS avec règles de blocage validées par un administrateur.
+  **Status**: COMPLETED
+### T023 [US2] Configurer le mode IPS avec règles de blocage validées par un administrateur.
   **Phase**: 4 | **Module**: ids | **Priority**: High | **Dependencies**: [T022] | **Estimate**: 2 days
-  **Status**: BLOCKED
-- [ ] T024 [US2] Centraliser les alertes Suricata et les journaux du pare-feu pour consultation.
+  **Status**: COMPLETED
+### T024 [US2] Centraliser les alertes Suricata et les journaux du pare-feu pour consultation.
   **Phase**: 4 | **Module**: ids | **Priority**: High | **Dependencies**: [T023] | **Estimate**: 1 day
-  **Status**: BLOCKED
+  **Status**: COMPLETED
 
 **Checkpoint**: User Stories 1 et 2 fonctionnent ensemble et restent testables indépendamment.
 

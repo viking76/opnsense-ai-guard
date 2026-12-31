@@ -61,6 +61,7 @@ fn build_dry_run_prints_opnsense_commands() {
         .expect("run build dry-run");
     assert!(output.status.success());
     let stdout = String::from_utf8_lossy(&output.stdout);
+    assert!(stdout.contains("package-ai-guard.sh"));
     assert!(stdout.contains("opnsense-update.sh"));
     assert!(stdout.contains("opnsense-dvd.sh"));
 }
@@ -125,4 +126,5 @@ fn build_reports_freebsd_requirement() {
     let stderr = String::from_utf8_lossy(&output.stderr);
     assert!(stderr.contains("FreeBSD 15.1"), "{}", stderr);
     assert!(stderr.contains("OPNSENSE_TOOLS_DIR"), "{}", stderr);
+    assert!(stderr.contains("OPNSENSE_PLUGINS_DIR"), "{}", stderr);
 }

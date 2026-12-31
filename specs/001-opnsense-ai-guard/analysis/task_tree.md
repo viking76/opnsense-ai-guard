@@ -1,6 +1,6 @@
 # Task Tree Analysis
 **File**: specs/001-opnsense-ai-guard/tasks.md
-**Analyzed**: 2026-12-31T01:07:53.398905
+**Analyzed**: 2026-12-31T01:22:31.615817
 **Thresholds**: Complexity ≤ 5, Context ≤ 100,000 tokens
 
 ## Tasks by Phase
@@ -28,21 +28,21 @@
 
 ### Phase 3
 
-- **T013**: [P] [US1] Ajouter les tests de boot et d’installation ISO dans `tests/iso/`. [C:5 LOC:78 CTX:0] 🎯 (BLOCKED) → T010, T011, T012
-- **T014**: [P] [US1] Ajouter les tests routage, NAT, VLAN et filtrage dans `tests/iso/`. [C:5 LOC:78 CTX:0] 🎯 (BLOCKED) → T010, T011, T012
-- **T015**: [US1] Implémenter l’assemblage de l’ISO OPNsense x86_64 UEFI dans le master de build. [C:5 LOC:360 CTX:0] 🎯 (BLOCKED) → T013, T014
-- **T016**: [US1] Configurer routage, NAT, VLAN et règles pare-feu via l’intégration OPNsense confirmée. [C:3 LOC:88 CTX:0] 🎯 (BLOCKED) → T015
-- **T017**: [US1] Implémenter l’installation et la configuration initiale avec administration web OPNsense. [C:4 LOC:220 CTX:0] 🎯 (BLOCKED) → T016
-- **T018**: [US1] Documenter la sauvegarde et la restauration dans `docs/`. [C:1 LOC:10 CTX:0] 🎯 (BLOCKED) → T017
+- **T013**: [P] [US1] Ajouter les tests de boot et d’installation ISO dans `tests/iso/`. [C:5 LOC:78 CTX:0] 🎯 (COMPLETED) → T010, T011, T012
+- **T014**: [P] [US1] Ajouter les tests routage, NAT, VLAN et filtrage dans `tests/iso/`. [C:5 LOC:78 CTX:0] 🎯 (COMPLETED) → T010, T011, T012
+- **T015**: [US1] Implémenter l’assemblage de l’ISO OPNsense x86_64 UEFI dans le master de build. [C:5 LOC:360 CTX:0] 🎯 (COMPLETED) → T013, T014
+- **T016**: [US1] Configurer routage, NAT, VLAN et règles pare-feu via l’intégration OPNsense confirmée. [C:3 LOC:88 CTX:0] 🎯 (COMPLETED) → T015
+- **T017**: [US1] Implémenter l’installation et la configuration initiale avec administration web OPNsense. [C:4 LOC:220 CTX:0] 🎯 (COMPLETED) → T016
+- **T018**: [US1] Documenter la sauvegarde et la restauration dans `docs/`. [C:1 LOC:10 CTX:0] 🎯 (COMPLETED) → T017
 
 ### Phase 4
 
-- **T019**: [P] [US2] Ajouter les tests de détection Suricata dans `tests/ids/`. [C:2 LOC:66 CTX:0] 🎯 (BLOCKED) → T018
-- **T020**: [P] [US2] Ajouter les tests de blocage IPS dans `tests/ids/`. [C:2 LOC:66 CTX:0] 🎯 (BLOCKED) → T018
-- **T021**: [US2] Intégrer Suricata selon le choix documenté dans `research.md`. [C:3 LOC:72 CTX:0] 🎯 (BLOCKED) → T019, T020
-- **T022**: [US2] Configurer le mode IDS et la gestion des signatures. [C:2 LOC:44 CTX:0] 🎯 (BLOCKED) → T021
-- **T023**: [US2] Configurer le mode IPS avec règles de blocage validées par un administrateur. [C:2 LOC:88 CTX:0] 🎯 (BLOCKED) → T022
-- **T024**: [US2] Centraliser les alertes Suricata et les journaux du pare-feu pour consultation. [C:3 LOC:110 CTX:0] 🎯 (BLOCKED) → T023
+- **T019**: [P] [US2] Ajouter les tests de détection Suricata dans `tests/ids/`. [C:2 LOC:66 CTX:0] 🎯 (COMPLETED) → T018
+- **T020**: [P] [US2] Ajouter les tests de blocage IPS dans `tests/ids/`. [C:2 LOC:66 CTX:0] 🎯 (COMPLETED) → T018
+- **T021**: [US2] Intégrer Suricata selon le choix documenté dans `research.md`. [C:3 LOC:72 CTX:0] 🎯 (COMPLETED) → T019, T020
+- **T022**: [US2] Configurer le mode IDS et la gestion des signatures. [C:2 LOC:44 CTX:0] 🎯 (COMPLETED) → T021
+- **T023**: [US2] Configurer le mode IPS avec règles de blocage validées par un administrateur. [C:2 LOC:88 CTX:0] 🎯 (COMPLETED) → T022
+- **T024**: [US2] Centraliser les alertes Suricata et les journaux du pare-feu pour consultation. [C:3 LOC:110 CTX:0] 🎯 (COMPLETED) → T023
 
 ### Phase 5
 

@@ -5,7 +5,7 @@
 Run the AI service from the repository root:
 
 ```sh
-PYTHONPATH=ai python3 -m ai_guard process --eve /path/to/eve.json --db /tmp/ai-guard.sqlite
+PYTHONPATH=ai python3 -m ai_guard process --eve /path/to/eve.json --firewall-log /path/to/firewall.json --db /tmp/ai-guard.sqlite
 PYTHONPATH=ai python3 -m ai_guard status --db /tmp/ai-guard.sqlite
 PYTHONPATH=ai python3 -m ai_guard list-anomalies --db /tmp/ai-guard.sqlite
 PYTHONPATH=ai python3 -m ai_guard list-incidents --db /tmp/ai-guard.sqlite

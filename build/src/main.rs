@@ -79,8 +79,11 @@ fn parse_options(args: &[String]) -> Result<(PathBuf, bool), String> {
 fn build(manifest: &Manifest, dry_run: bool) -> Result<(), String> {
     let tools_dir =
         env::var("OPNSENSE_TOOLS_DIR").unwrap_or_else(|_| "/usr/opnsense/tools".to_string());
+    let plugins_dir =
+        env::var("OPNSENSE_PLUGINS_DIR").unwrap_or_else(|_| "/usr/opnsense/plugins".to_string());
 
     if dry_run {
+        println!("+ sh build/scripts/package-ai-guard.sh");
         println!("+ sh build/scripts/opnsense-update.sh");
         println!("+ sh build/scripts/opnsense-dvd.sh");
         return Ok(());
@@ -88,12 +91,14 @@ fn build(manifest: &Manifest, dry_run: bool) -> Result<(), String> {
 
     if env::consts::OS != "freebsd" {
         return Err(format!(
-            "build requires a FreeBSD 15.1 RELEASE amd64 host; current OS is {}. OPNSENSE_TOOLS_DIR={}",
+            "build requires a FreeBSD 15.1 RELEASE amd64 host; current OS is {}. OPNSENSE_TOOLS_DIR={} OPNSENSE_PLUGINS_DIR={}",
             env::consts::OS,
-            tools_dir
+            tools_dir,
+            plugins_dir
         ));
     }
 
+    let package_env = [("OPNSENSE_PLUGINS_DIR", plugins_dir)];
     let update_env = [
         ("OPNSENSE_TOOLS_DIR", tools_dir.clone()),
         ("OPNSENSE_VERSION", manifest.opnsense_version.clone()),
@@ -102,8 +107,10 @@ fn build(manifest: &Manifest, dry_run: bool) -> Result<(), String> {
         ("OPNSENSE_TOOLS_DIR", tools_dir),
         ("OPNSENSE_VERSION", manifest.opnsense_version.clone()),
         ("OPNSENSE_TIMESTAMP", manifest.timestamp.to_string()),
+        ("OPNSENSE_ADDITIONS", "os-ai-guard".to_string()),
     ];
 
+    run_script("build/scripts/package-ai-guard.sh", &package_env)?;
     run_script("build/scripts/opnsense-update.sh", &update_env)?;
     run_script("build/scripts/opnsense-dvd.sh", &dvd_env)?;
     println!("build completed; images are in the OPNsense tools images directory");

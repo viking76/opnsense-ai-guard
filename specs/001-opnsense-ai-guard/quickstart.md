@@ -22,7 +22,7 @@
 
 1. Boot the ISO in UEFI mode and install it on the appliance SSD.
 2. Configure WAN and LAN through the OPNsense UI.
-3. Enable native Suricata IDS/IPS and validate all blocking rules as administrator.
+3. Enable native Suricata IDS/IPS: select `pcap` for IDS or `netmap`/`divert` for IPS, then validate all blocking rules as administrator.
 4. Enable the `os-ai-guard` plugin and start the local AI service.
 5. Review anomalies and incidents from the OPNsense administration UI.
 
@@ -44,6 +44,6 @@ python3 -m unittest discover -s tests/ai -v
 
 ## Backup and updates
 
-- Back up the OPNsense configuration and `/var/db/opnsense-ai-guard.sqlite`.
+- Back up the OPNsense configuration through the OPNsense UI and copy the AI database with `cp /var/db/opnsense-ai-guard.sqlite /backup/opnsense-ai-guard.sqlite`.
 - Apply standard OPNsense updates for the base system.
 - Rebuild the custom ISO when OPNsense AI Guard components change.

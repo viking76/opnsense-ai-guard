@@ -46,6 +46,21 @@ class AIGuardTests(unittest.TestCase):
             ]
         )
         self.eve.write_text("\n".join(json.dumps(alert) for alert in alerts) + "\n")
+        self.firewall_log = self.root / "firewall.json"
+        self.firewall_log.write_text(
+            json.dumps(
+                {
+                    "id": "F1",
+                    "timestamp": "2026-01-01T00:02:00Z",
+                    "src_ip": "192.0.2.4",
+                    "dest_ip": "198.51.100.4",
+                    "dest_port": 53,
+                    "protocol": "UDP",
+                    "action": "blocked",
+                }
+            )
+            + "\n"
+        )
 
     def tearDown(self):
         self.tempdir.cleanup()
@@ -64,6 +79,27 @@ class AIGuardTests(unittest.TestCase):
         connection = storage.connect(self.db)
         self.assertEqual(storage.counts(connection)["alerts"], 7)
         self.assertGreaterEqual(storage.counts(connection)["incidents"], 1)
+
+    def test_process_ingests_firewall_log(self):
+        result, output = self.run_cli(
+            [
+                "process",
+                "--eve",
+                str(self.eve),
+                "--firewall-log",
+                str(self.firewall_log),
+                "--db",
+                str(self.db),
+            ]
+        )
+        self.assertEqual(result, 0)
+        self.assertEqual(json.loads(output)["ingested"], 8)
+        connection = storage.connect(self.db)
+        self.assertEqual(storage.counts(connection)["alerts"], 8)
+        firewall_alerts = connection.execute(
+            "SELECT COUNT(*) FROM alerts WHERE signature = 'firewall'"
+        ).fetchone()[0]
+        self.assertEqual(firewall_alerts, 1)
 
     def test_zscore_anomaly_is_detected(self):
         alerts = []
