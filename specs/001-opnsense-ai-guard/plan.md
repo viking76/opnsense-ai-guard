@@ -89,7 +89,7 @@ tests/
 ### Phase 2 — Tasks
 
 - `tasks.md` est créé à partir de la spec et du plan.
-- Utiliser ensuite `speckit-analyzer` pour le scoring, le graphe de dépendances et l’évaluation des tâches délégables.
+- `speckit-analyzer` a été exécuté ; les résultats sont disponibles dans `analysis/`.
 
 ### Phase 3 — Implementation
 

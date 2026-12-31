@@ -1,0 +1,22 @@
+{
+  "task_id": "T016",
+  "phase": 3,
+  "module": "firewall",
+  "priority": "High",
+  "estimate_days": 2.0,
+  "complexity": 3,
+  "est_loc": 88,
+  "context_tokens": 0,
+  "delegable": true,
+  "dependencies": [
+    "T015"
+  ],
+  "acceptance_criteria": [],
+  "upstream_context_files": [],
+  "downstream_impact": [
+    "T017",
+    "T018",
+    "T019",
+    "T020"
+  ]
+}

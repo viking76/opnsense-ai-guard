@@ -13,6 +13,7 @@ Projet d’ISO OPNsense/FreeBSD sur mesure pour appliance x86_64 : pare-feu, Sur
 - [Quickstart](specs/001-opnsense-ai-guard/quickstart.md)
 - [Contracts](specs/001-opnsense-ai-guard/contracts/)
 - [Tasks Spec Kit](specs/001-opnsense-ai-guard/tasks.md)
+- [Analyzer results](specs/001-opnsense-ai-guard/analysis/task_tree.md)
 
 ## Statut
 

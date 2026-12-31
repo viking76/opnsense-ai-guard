@@ -1,0 +1,22 @@
+{
+  "task_id": "T021",
+  "phase": 4,
+  "module": "ids",
+  "priority": "High",
+  "estimate_days": 2.0,
+  "complexity": 3,
+  "est_loc": 72,
+  "context_tokens": 0,
+  "delegable": true,
+  "dependencies": [
+    "T019",
+    "T020"
+  ],
+  "acceptance_criteria": [],
+  "upstream_context_files": [],
+  "downstream_impact": [
+    "T022",
+    "T023",
+    "T024"
+  ]
+}
