@@ -43,15 +43,15 @@ description: "Task list for OPNsense AI Guard V1"
 
 **Purpose**: Mettre en place l’infrastructure de build unique avant les user stories.
 
-- [ ] T006 Créer l’arborescence proposée `build/` et `tests/` selon `plan.md`.
-  **Phase**: 2 | **Module**: build | **Priority**: High | **Dependencies**: [T005] | **Estimate**: 0.5 days
-  **Status**: PENDING
-- [ ] T007 Implémenter le master de build unique en Rust dans `build/src/` avec les commandes build, test, verify et clean.
-  **Phase**: 2 | **Module**: build | **Priority**: High | **Dependencies**: [T006] | **Estimate**: 3 days
-  **Status**: PENDING
-- [ ] T008 Créer le manifeste de build avec versions, dépendances, options et cible x86_64.
-  **Phase**: 2 | **Module**: build | **Priority**: High | **Dependencies**: [T006] | **Estimate**: 1 day
-  **Status**: PENDING
+### T006 Créer l’arborescence proposée `build/` et `tests/` selon `plan.md`.
+**Phase**: 2 | **Module**: build | **Priority**: High | **Dependencies**: [T005] | **Estimate**: 0.5 days
+**Status**: COMPLETED
+### T007 Implémenter le master de build unique en Rust dans `build/src/` avec les commandes build, test, verify et clean.
+**Phase**: 2 | **Module**: build | **Priority**: High | **Dependencies**: [T006] | **Estimate**: 3 days
+**Status**: COMPLETED
+### T008 Créer le manifeste de build avec versions, dépendances, options et cible x86_64.
+**Phase**: 2 | **Module**: build | **Priority**: High | **Dependencies**: [T006] | **Estimate**: 1 day
+**Status**: COMPLETED
 - [ ] T009 Encapsuler les scripts OPNsense/FreeBSD existants dans `build/scripts/`.
   **Phase**: 2 | **Module**: build | **Priority**: Medium | **Dependencies**: [T006] | **Estimate**: 1 day
   **Status**: PENDING
@@ -61,9 +61,9 @@ description: "Task list for OPNsense AI Guard V1"
 - [ ] T011 [P] Ajouter les tests de build reproductible dans `tests/build/`.
   **Phase**: 2 | **Module**: build | **Priority**: Medium | **Dependencies**: [T007, T008] | **Estimate**: 1 day
   **Status**: PENDING
-- [ ] T012 [P] Mettre à jour `docs/BUILD.md` avec l’usage du master.
-  **Phase**: 2 | **Module**: docs | **Priority**: Low | **Dependencies**: [T007] | **Estimate**: 0.5 days
-  **Status**: PENDING
+### T012 [P] Mettre à jour `docs/BUILD.md` avec l’usage du master.
+**Phase**: 2 | **Module**: docs | **Priority**: Low | **Dependencies**: [T007] | **Estimate**: 0.5 days
+**Status**: COMPLETED
 
 **Checkpoint**: la fondation de build est prête ; les user stories peuvent commencer.
 

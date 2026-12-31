@@ -1,6 +1,6 @@
 # Task Tree Analysis
 **File**: specs/001-opnsense-ai-guard/tasks.md
-**Analyzed**: 2026-12-31T00:57:21.472668
+**Analyzed**: 2026-12-31T01:01:13.398940
 **Thresholds**: Complexity ≤ 5, Context ≤ 100,000 tokens
 
 ## Tasks by Phase
@@ -18,13 +18,13 @@
 
 ### Phase 2
 
-- **T006**: Créer l’arborescence proposée `build/` et `tests/` selon `plan.md`. [C:3 LOC:33 CTX:0] 🎯 → T005
-- **T007**: Implémenter le master de build unique en Rust dans `build/src/` avec les commandes build, test, verify et clean. [C:3 LOC:198 CTX:0] 🎯 → T006
-- **T008**: Créer le manifeste de build avec versions, dépendances, options et cible x86_64. [C:4 LOC:110 CTX:0] 🎯 → T006
+- **T006**: Créer l’arborescence proposée `build/` et `tests/` selon `plan.md`. [C:3 LOC:33 CTX:0] 🎯 (COMPLETED) → T005
+- **T007**: Implémenter le master de build unique en Rust dans `build/src/` avec les commandes build, test, verify et clean. [C:3 LOC:198 CTX:0] 🎯 (COMPLETED) → T006
+- **T008**: Créer le manifeste de build avec versions, dépendances, options et cible x86_64. [C:4 LOC:110 CTX:0] 🎯 (COMPLETED) → T006
 - **T009**: Encapsuler les scripts OPNsense/FreeBSD existants dans `build/scripts/`. [C:4 LOC:110 CTX:0] 🎯 → T006
 - **T010**: Ajouter les journaux, codes d’erreur et l’arrêt propre en cas d’échec dans le master. [C:5 LOC:130 CTX:0] 🎯 → T007, T008, T009
 - **T011**: [P] Ajouter les tests de build reproductible dans `tests/build/`. [C:4 LOC:72 CTX:0] 🎯 → T007, T008
-- **T012**: [P] Mettre à jour `docs/BUILD.md` avec l’usage du master. [C:3 LOC:22 CTX:0] 🎯 → T007
+- **T012**: [P] Mettre à jour `docs/BUILD.md` avec l’usage du master. [C:3 LOC:22 CTX:0] 🎯 (COMPLETED) → T007
 
 ### Phase 3
 

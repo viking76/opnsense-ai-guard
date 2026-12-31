@@ -1,6 +1,6 @@
 # Threshold Impact Analysis
 **File**: specs/001-opnsense-ai-guard/tasks.md
-**Analyzed**: 2026-12-31T00:57:21.472668
+**Analyzed**: 2026-12-31T01:01:13.398940
 **Current Thresholds**: Complexity ≤ 5, Context ≤ 100,000 tokens
 
 ## Complexity Threshold Sweep (Context fixed at 100k)

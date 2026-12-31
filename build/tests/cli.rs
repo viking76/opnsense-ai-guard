@@ -1,0 +1,77 @@
+use std::{
+    fs,
+    path::PathBuf,
+    process::Command,
+    time::{SystemTime, UNIX_EPOCH},
+};
+
+fn binary() -> &'static str {
+    env!("CARGO_BIN_EXE_oag-build")
+}
+
+fn package_dir() -> PathBuf {
+    PathBuf::from(env!("CARGO_MANIFEST_DIR"))
+}
+
+fn temp_manifest(content: &str) -> PathBuf {
+    let unique = SystemTime::now()
+        .duration_since(UNIX_EPOCH)
+        .expect("system time")
+        .as_nanos();
+    let directory =
+        std::env::temp_dir().join(format!("oag-build-test-{}-{}", std::process::id(), unique));
+    fs::create_dir_all(&directory).expect("create temp directory");
+    let path = directory.join("manifest.env");
+    fs::write(&path, content).expect("write temp manifest");
+    path
+}
+
+#[test]
+fn verify_accepts_valid_manifest() {
+    let output = Command::new(binary())
+        .current_dir(package_dir())
+        .args(["verify", "--manifest", "manifest.env"])
+        .output()
+        .expect("run verify");
+    assert!(
+        output.status.success(),
+        "{}",
+        String::from_utf8_lossy(&output.stderr)
+    );
+    assert!(String::from_utf8_lossy(&output.stdout).contains("manifest OK"));
+}
+
+#[test]
+fn verify_rejects_invalid_manifest() {
+    let path = temp_manifest("opnsense_version = 26.7.11\n");
+    let output = Command::new(binary())
+        .args(["verify", "--manifest"])
+        .arg(&path)
+        .output()
+        .expect("run verify");
+    assert!(!output.status.success());
+}
+
+#[test]
+fn build_dry_run_prints_opnsense_commands() {
+    let output = Command::new(binary())
+        .current_dir(package_dir())
+        .args(["build", "--dry-run", "--manifest", "manifest.env"])
+        .output()
+        .expect("run build dry-run");
+    assert!(output.status.success());
+    let stdout = String::from_utf8_lossy(&output.stdout);
+    assert!(stdout.contains("dvd"));
+    assert!(stdout.contains("UEFI=dvd"));
+}
+
+#[test]
+fn clean_dry_run_does_not_remove_files() {
+    let output = Command::new(binary())
+        .current_dir(package_dir())
+        .args(["clean", "--dry-run", "--manifest", "manifest.env"])
+        .output()
+        .expect("run clean dry-run");
+    assert!(output.status.success());
+    assert!(String::from_utf8_lossy(&output.stdout).contains("build/artifacts"));
+}

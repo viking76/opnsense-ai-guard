@@ -37,3 +37,12 @@ Les scripts shell ou Perl existants d’OPNsense ou de FreeBSD peuvent être ré
 - nom définitif de l’interface master ;
 - version d’OPNsense à figer ;
 - stratégie de mise à jour de l’ISO personnalisée.
+
+## Implémentation actuelle
+
+- Le master Rust `oag-build` est dans `build/` et n’utilise que la bibliothèque standard.
+- Le manifeste est `build/manifest.env`, au format `key = value`.
+- `verify` valide les clés, les commits et les options du manifeste.
+- `build --dry-run` affiche les commandes OPNsense sans les exécuter.
+- `build` sans `--dry-run` nécessite un hôte FreeBSD et la variable `OPNSENSE_TOOLS_DIR`.
+- Les tests s’exécutent avec `cargo test --manifest-path build/Cargo.toml`.

@@ -1,6 +1,6 @@
 {
   "meta": {
-    "analyzed_at": "2026-12-31T00:57:21.472668",
+    "analyzed_at": "2026-12-31T01:01:13.398940",
     "tasks_file": "specs/001-opnsense-ai-guard/tasks.md",
     "version": "0.1.0",
     "thresholds": {
@@ -232,7 +232,7 @@
       "estimate_days": 0.5,
       "description": "Cr\u00e9er l\u2019arborescence propos\u00e9e `build/` et `tests/` selon `plan.md`.",
       "acceptance_criteria": [],
-      "status": "PENDING",
+      "status": "COMPLETED",
       "implementation_path": null,
       "parallel": false,
       "user_story": null,
@@ -278,7 +278,7 @@
       "estimate_days": 3.0,
       "description": "Impl\u00e9menter le master de build unique en Rust dans `build/src/` avec les commandes build, test, verify et clean.",
       "acceptance_criteria": [],
-      "status": "PENDING",
+      "status": "COMPLETED",
       "implementation_path": null,
       "parallel": false,
       "user_story": null,
@@ -322,7 +322,7 @@
       "estimate_days": 1.0,
       "description": "Cr\u00e9er le manifeste de build avec versions, d\u00e9pendances, options et cible x86_64.",
       "acceptance_criteria": [],
-      "status": "PENDING",
+      "status": "COMPLETED",
       "implementation_path": null,
       "parallel": false,
       "user_story": null,
@@ -494,7 +494,7 @@
       "estimate_days": 0.5,
       "description": "[P] Mettre \u00e0 jour `docs/BUILD.md` avec l\u2019usage du master.",
       "acceptance_criteria": [],
-      "status": "PENDING",
+      "status": "COMPLETED",
       "implementation_path": null,
       "parallel": true,
       "user_story": null,
@@ -1565,68 +1565,44 @@
     ],
     "edges": [
       [
-        "T034",
-        "T036"
+        "T010",
+        "T014"
       ],
       [
-        "T008",
-        "T010"
-      ],
-      [
-        "T020",
+        "T019",
         "T021"
       ],
       [
-        "T029",
-        "T030"
+        "T026",
+        "T028"
       ],
       [
-        "T013",
-        "T015"
+        "T007",
+        "T010"
       ],
       [
-        "T017",
-        "T018"
+        "T006",
+        "T007"
+      ],
+      [
+        "T004",
+        "T005"
+      ],
+      [
+        "T035",
+        "T036"
       ],
       [
         "T007",
         "T012"
       ],
       [
-        "T005",
-        "T006"
-      ],
-      [
-        "T001",
-        "T005"
-      ],
-      [
         "T006",
-        "T009"
+        "T008"
       ],
       [
-        "T012",
-        "T013"
-      ],
-      [
-        "T018",
-        "T019"
-      ],
-      [
-        "T003",
-        "T005"
-      ],
-      [
-        "T027",
-        "T028"
-      ],
-      [
-        "T032",
-        "T033"
-      ],
-      [
-        "T008",
-        "T011"
+        "T033",
+        "T036"
       ],
       [
         "T028",
@@ -1637,108 +1613,20 @@
         "T013"
       ],
       [
-        "T006",
-        "T008"
+        "T016",
+        "T017"
       ],
       [
-        "T018",
-        "T020"
-      ],
-      [
-        "T031",
-        "T032"
-      ],
-      [
-        "T032",
-        "T034"
-      ],
-      [
-        "T030",
-        "T031"
-      ],
-      [
-        "T022",
-        "T023"
-      ],
-      [
-        "T006",
-        "T007"
-      ],
-      [
-        "T032",
-        "T035"
-      ],
-      [
-        "T024",
-        "T025"
-      ],
-      [
-        "T024",
-        "T026"
-      ],
-      [
-        "T019",
-        "T021"
-      ],
-      [
-        "T010",
-        "T014"
-      ],
-      [
-        "T025",
-        "T028"
-      ],
-      [
-        "T023",
-        "T024"
-      ],
-      [
-        "T026",
-        "T028"
-      ],
-      [
-        "T035",
+        "T034",
         "T036"
-      ],
-      [
-        "T007",
-        "T010"
-      ],
-      [
-        "T009",
-        "T010"
-      ],
-      [
-        "T021",
-        "T022"
       ],
       [
         "T012",
-        "T014"
-      ],
-      [
-        "T033",
-        "T036"
-      ],
-      [
-        "T014",
-        "T015"
-      ],
-      [
-        "T004",
-        "T005"
+        "T013"
       ],
       [
         "T024",
         "T027"
-      ],
-      [
-        "T015",
-        "T016"
-      ],
-      [
-        "T010",
-        "T013"
       ],
       [
         "T007",
@@ -1749,12 +1637,124 @@
         "T014"
       ],
       [
-        "T016",
-        "T017"
+        "T012",
+        "T014"
+      ],
+      [
+        "T015",
+        "T016"
+      ],
+      [
+        "T006",
+        "T009"
+      ],
+      [
+        "T023",
+        "T024"
+      ],
+      [
+        "T009",
+        "T010"
+      ],
+      [
+        "T018",
+        "T020"
+      ],
+      [
+        "T021",
+        "T022"
+      ],
+      [
+        "T014",
+        "T015"
+      ],
+      [
+        "T008",
+        "T010"
+      ],
+      [
+        "T025",
+        "T028"
+      ],
+      [
+        "T001",
+        "T005"
+      ],
+      [
+        "T017",
+        "T018"
+      ],
+      [
+        "T030",
+        "T031"
+      ],
+      [
+        "T018",
+        "T019"
+      ],
+      [
+        "T024",
+        "T025"
+      ],
+      [
+        "T024",
+        "T026"
       ],
       [
         "T002",
         "T005"
+      ],
+      [
+        "T013",
+        "T015"
+      ],
+      [
+        "T008",
+        "T011"
+      ],
+      [
+        "T020",
+        "T021"
+      ],
+      [
+        "T032",
+        "T035"
+      ],
+      [
+        "T029",
+        "T030"
+      ],
+      [
+        "T027",
+        "T028"
+      ],
+      [
+        "T005",
+        "T006"
+      ],
+      [
+        "T032",
+        "T033"
+      ],
+      [
+        "T022",
+        "T023"
+      ],
+      [
+        "T031",
+        "T032"
+      ],
+      [
+        "T003",
+        "T005"
+      ],
+      [
+        "T010",
+        "T013"
+      ],
+      [
+        "T032",
+        "T034"
       ]
     ],
     "topological_order": [],
@@ -1768,24 +1768,24 @@
       "T005",
       "T006",
       "T007",
-      "T010",
-      "T013",
+      "T011",
+      "T014",
       "T015",
       "T016",
       "T017",
       "T018",
-      "T019",
+      "T020",
       "T021",
       "T022",
       "T023",
       "T024",
-      "T025",
+      "T027",
       "T028",
       "T029",
       "T030",
       "T031",
       "T032",
-      "T033",
+      "T035",
       "T036"
     ],
     "total_days": 36.5,
@@ -1909,11 +1909,11 @@
     }
   },
   "stats": {
-    "timestamp": "2026-12-31T00:57:21.472668",
+    "timestamp": "2026-12-31T01:01:13.398940",
     "tasks_file": "specs/001-opnsense-ai-guard/tasks.md",
     "total_tasks": 36,
-    "completed_tasks": 5,
-    "completion_rate": 0.1388888888888889,
+    "completed_tasks": 9,
+    "completion_rate": 0.25,
     "complexity_distribution": {
       "1": 3,
       "2": 10,

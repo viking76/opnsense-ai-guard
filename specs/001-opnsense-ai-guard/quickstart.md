@@ -1,6 +1,6 @@
 # Quickstart — OPNsense AI Guard V1
 
-**Status**: Phase 1 design draft. Commands will be validated during implementation.
+**Status**: Phase 1 design; initial build master commands are implemented and tested.
 
 ## Prerequisites
 
@@ -13,9 +13,10 @@
 
 1. Clone this repository and the pinned OPNsense tools repositories.
 2. Create the build manifest according to `contracts/build-manifest.md`.
-3. Run `oag-build verify` to validate all pins.
-4. Run `oag-build build` to produce the custom DVD UEFI ISO.
-5. Run `oag-build test` to execute build and artifact tests.
+3. Run `cargo run --manifest-path build/Cargo.toml -- verify --manifest build/manifest.env`.
+4. Run `cargo run --manifest-path build/Cargo.toml -- build --dry-run --manifest build/manifest.env` to preview the OPNsense commands.
+5. On the FreeBSD build host, run `cargo run --manifest-path build/Cargo.toml -- build --manifest build/manifest.env`.
+6. Run `cargo test --manifest-path build/Cargo.toml`.
 
 ## Install and configure
 
@@ -27,7 +28,7 @@
 
 ## Validate
 
-- Run `oag-build verify` and `oag-build test`.
+- Run `cargo run --manifest-path build/Cargo.toml -- verify --manifest build/manifest.env` and `cargo test --manifest-path build/Cargo.toml`.
 - Execute the ISO tests in `tests/iso/`.
 - Execute Suricata detection and IPS tests in `tests/ids/`.
 - Execute local-only and no-automatic-blocking tests in `tests/ai/`.

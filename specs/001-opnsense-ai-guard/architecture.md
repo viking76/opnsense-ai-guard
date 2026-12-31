@@ -22,10 +22,13 @@ The V1 is a custom OPNsense 26.7.11 ISO with native firewall and Suricata IDS/IP
 ## Proposed repository structure
 
 ```text
-build/                  # Rust master build
+build/
+├── src/                 # Rust master build
+├── tests/               # Rust integration tests
+└── scripts/             # Encapsulated build scripts
 ai/                     # Python AI service
 plugins/os-ai-guard/    # OPNsense plugin UI and API
-tests/
+tests/                  # Domain test suites
 ├── build/
 ├── ids/
 ├── ai/

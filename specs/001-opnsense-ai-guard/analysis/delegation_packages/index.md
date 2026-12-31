@@ -1,5 +1,5 @@
 # Delegation Packages Index
-**Generated**: 2026-12-31T00:57:21.472668
+**Generated**: 2026-12-31T01:01:13.398940
 **Thresholds**: Complexity ≤ 5, Context ≤ 100,000 tokens
 
 ## Summary

@@ -1,10 +1,10 @@
 # Critical Path Analysis
 **File**: specs/001-opnsense-ai-guard/tasks.md
-**Analyzed**: 2026-12-31T00:57:21.472668
+**Analyzed**: 2026-12-31T01:01:13.398940
 
 ## Critical Path
 
-T001 → T005 → T006 → T007 → T010 → T013 → T015 → T016 → T017 → T018 → T019 → T021 → T022 → T023 → T024 → T025 → T028 → T029 → T030 → T031 → T032 → T033 → T036
+T001 → T005 → T006 → T007 → T011 → T014 → T015 → T016 → T017 → T018 → T020 → T021 → T022 → T023 → T024 → T027 → T028 → T029 → T030 → T031 → T032 → T035 → T036
 
 **Total Duration**: 36.5 days
 **Parallelizable Days**: 7.5 days

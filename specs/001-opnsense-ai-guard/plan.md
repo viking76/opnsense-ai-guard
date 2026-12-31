@@ -57,10 +57,13 @@ specs/001-opnsense-ai-guard/
 ### Source Code (repository root, proposition)
 
 ```text
-build/                  # Master de build en Rust
-ai/                     # Service IA local en Python 3.13
-plugins/os-ai-guard/    # Plugin OPNsense UI et API
-tests/
+build/
+├── src/                 # Master de build en Rust
+├── tests/               # Tests d’intégration Rust
+└── scripts/             # Scripts de build encapsulés
+ai/                      # Service IA local en Python 3.13
+plugins/os-ai-guard/     # Plugin OPNsense UI et API
+tests/                   # Suites de tests par domaine
 ├── build/
 ├── ids/
 ├── ai/
@@ -91,10 +94,10 @@ tests/
 - `tasks.md` est créé à partir de la spec et du plan.
 - `speckit-analyzer` a été exécuté ; les résultats sont disponibles dans `analysis/`.
 
-### Phase 3 — Implementation
+### Phase 3 — Implementation (en cours)
 
-- Commencer uniquement après validation du plan et des tâches.
-- Aucun code n’est implémenté dans cette PR.
+- Le master de build Rust initial est implémenté (T006, T007, T008 et T012).
+- Les tâches T009 à T011 et les user stories restent à implémenter.
 
 ## Complexity Tracking
 

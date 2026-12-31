@@ -17,4 +17,4 @@ Projet d’ISO OPNsense/FreeBSD sur mesure pour appliance x86_64 : pare-feu, Sur
 
 ## Statut
 
-Socle documentaire initial avec spécification, plan, research Phase 0, design Phase 1 et tasks Spec Kit. Aucun code applicatif ou de build n’est encore implémenté.
+Socle documentaire initial avec spécification, plan, research Phase 0, design Phase 1, tasks Spec Kit et master de build Rust initial. Les composants OPNsense/IA restent à implémenter.

@@ -25,15 +25,19 @@ The Rust master build `oag-build` reads one manifest and refuses to build with m
 | `uefi` | `true` |
 | `timestamp` | `1783942495` |
 
+## Manifest format
+
+`build/manifest.env` uses one `key = value` pair per line. Blank lines and lines starting with `#` are ignored. Values may be quoted. Unknown, missing or duplicate keys are errors.
+
 ## Commands
 
-- `oag-build verify`: validates the manifest and pinned commits.
-- `oag-build build`: builds the custom DVD UEFI ISO and packages `os-ai-guard`.
-- `oag-build test`: runs build, ISO, IDS and AI tests.
+- `oag-build verify`: validates the manifest and pinned commit formats.
+- `oag-build build`: runs the pinned OPNsense `update` and `dvd` targets. Custom plugin packaging and artifact checksums are implemented with the ISO assembly tasks.
+- `oag-build test`: runs the Rust and artifact tests.
 - `oag-build clean`: removes generated build artifacts.
 
 ## Reproducibility
 
 - Missing or mismatched pins stop the build with a clear error.
 - The fixed timestamp is taken from the OPNsense 26.7 build configuration.
-- Build logs and artifact checksums are generated for every build.
+- Build logs are generated for every build.
