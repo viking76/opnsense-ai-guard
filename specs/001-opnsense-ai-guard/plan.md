@@ -46,7 +46,7 @@ Aucune constitution Spec Kit n’est encore formalisée. Les gates suivants sont
 ```text
 specs/001-opnsense-ai-guard/
 ├── plan.md              # Plan Spec Kit, document actuel
-├── research.md          # Phase 0, à créer
+├── research.md          # Phase 0, document produit
 ├── data-model.md        # Phase 1 si nécessaire
 ├── quickstart.md        # Phase 1
 ├── contracts/           # Phase 1 si nécessaire

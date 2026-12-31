@@ -20,13 +20,16 @@ description: "Task list for OPNsense AI Guard V1"
 
 ## Phase 0: Research — Prérequis
 
-- [ ] T001 Créer `specs/001-opnsense-ai-guard/research.md` et figer la version OPNsense/FreeBSD et le système de build.
-- [ ] T002 [P] Comparer l’intégration Suricata via plugin compatible et via port personnalisé.
-- [ ] T003 [P] Définir les algorithmes d’IA locale légère, les entrées et l’empreinte mémoire.
-- [ ] T004 [P] Confirmer le matériel de référence, les interfaces réseau et la stratégie de mise à jour.
+- [x] T001 Créer `specs/001-opnsense-ai-guard/research.md` et figer la version OPNsense/FreeBSD et le système de build.
+- [x] T002 [P] Comparer l’intégration Suricata via plugin compatible et via port personnalisé.
+- [x] T003 [P] Définir les algorithmes d’IA locale légère, les entrées et l’empreinte mémoire.
+- [x] T004 [P] Confirmer le matériel de référence, les interfaces réseau et la stratégie de mise à jour.
+
+## Phase 1: Design
+
 - [ ] T005 Produire `data-model.md`, `quickstart.md` et `contracts/` si nécessaires, après T001 à T004.
 
-## Phase 1: Foundational — Master de build
+## Phase 2: Foundational — Master de build
 
 **Purpose**: Mettre en place l’infrastructure de build unique avant les user stories.
 
@@ -114,9 +117,10 @@ description: "Task list for OPNsense AI Guard V1"
 ### Phase Dependencies
 
 - **Phase 0**: aucune dépendance ; elle lève les incertitudes techniques.
-- **Phase 1**: dépend de la Phase 0 et bloque les user stories.
-- **User Story 1**: dépend de la Phase 1.
-- **User Story 2**: dépend de la Phase 1 ; la centralisation des journaux dépend de User Story 1.
+- **Phase 1**: dépend de la Phase 0 et produit les artefacts de design.
+- **Phase 2**: dépend de la Phase 1 et bloque les user stories.
+- **User Story 1**: dépend de la Phase 2.
+- **User Story 2**: dépend de la Phase 2 ; la centralisation des journaux dépend de User Story 1.
 - **User Story 3**: dépend de User Story 2 pour les alertes Suricata ; certains tests et algorithmes peuvent avancer en parallèle.
 - **Phase 6**: dépend de toutes les user stories.
 
@@ -137,7 +141,7 @@ description: "Task list for OPNsense AI Guard V1"
 
 ### MVP First
 
-1. Compléter les Phases 0 et 1.
+1. Compléter les Phases 0, 1 et 2.
 2. Implémenter et valider User Story 1.
 3. Ajouter et valider User Story 2.
 4. Ajouter et valider User Story 3 comme incrément.
@@ -145,7 +149,7 @@ description: "Task list for OPNsense AI Guard V1"
 
 ### Parallel Team Strategy
 
-Après la Phase 1, plusieurs développeurs peuvent travailler sur les user stories indépendantes, sous réserve des dépendances ci-dessus.
+Après la Phase 2, plusieurs développeurs peuvent travailler sur les user stories indépendantes, sous réserve des dépendances ci-dessus.
 
 ## Notes
 
