@@ -1,0 +1,19 @@
+{
+  "task_id": "T035",
+  "phase": 6,
+  "module": "security",
+  "priority": "High",
+  "estimate_days": 1.0,
+  "complexity": 4,
+  "est_loc": 110,
+  "context_tokens": 0,
+  "delegable": true,
+  "dependencies": [
+    "T032"
+  ],
+  "acceptance_criteria": [],
+  "upstream_context_files": [],
+  "downstream_impact": [
+    "T036"
+  ]
+}

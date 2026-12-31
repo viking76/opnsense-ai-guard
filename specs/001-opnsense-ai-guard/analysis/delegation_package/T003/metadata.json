@@ -1,0 +1,21 @@
+{
+  "task_id": "T003",
+  "phase": 0,
+  "module": "ai",
+  "priority": "Medium",
+  "estimate_days": 0.5,
+  "complexity": 2,
+  "est_loc": 50,
+  "context_tokens": 2029,
+  "delegable": true,
+  "dependencies": [],
+  "acceptance_criteria": [],
+  "upstream_context_files": [],
+  "downstream_impact": [
+    "T005",
+    "T006",
+    "T007",
+    "T008",
+    "T009"
+  ]
+}

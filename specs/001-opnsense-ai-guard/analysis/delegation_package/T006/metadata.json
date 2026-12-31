@@ -1,0 +1,26 @@
+{
+  "task_id": "T006",
+  "phase": 2,
+  "module": "build",
+  "priority": "High",
+  "estimate_days": 0.5,
+  "complexity": 3,
+  "est_loc": 33,
+  "context_tokens": 0,
+  "delegable": true,
+  "dependencies": [
+    "T005"
+  ],
+  "acceptance_criteria": [],
+  "upstream_context_files": [],
+  "downstream_impact": [
+    "T007",
+    "T008",
+    "T009",
+    "T010",
+    "T011",
+    "T012",
+    "T013",
+    "T014"
+  ]
+}

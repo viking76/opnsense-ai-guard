@@ -1,0 +1,31 @@
+# Source: ai/ai_guard/analysis.py (lines 1-27)
+# Relevance: 1
+# Tokens: 193
+
+import hashlib
+import json
+from collections import Counter, defaultdict
+from datetime import datetime, timezone
+
+from . import storage
+
+
+def _identifier(prefix, value):
+    digest = hashlib.sha1(value.encode("utf-8")).hexdigest()[:12].upper()
+    return f"{prefix}-{digest}"
+
+
+def _timestamp(value):
+    try:
+        return datetime.fromisoformat(value.replace("Z", "+00:00"))
+    except (AttributeError, ValueError):
+        return datetime.min.replace(tzinfo=timezone.utc)
+
+
+def _anomalies(alerts):
+    anomalies = []
+    counts = Counter(alert["src_ip"] for alert in alerts if alert["src_ip"])
+    if counts:
+        mean = sum(counts.values()) / len(counts)
+        std = (sum((count - mean) ** 2 for count in counts.values()) / len(counts)) ** 0.5
+        if std > 0:

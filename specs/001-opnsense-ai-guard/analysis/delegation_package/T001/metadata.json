@@ -1,0 +1,21 @@
+{
+  "task_id": "T001",
+  "phase": 0,
+  "module": "research",
+  "priority": "High",
+  "estimate_days": 0.5,
+  "complexity": 1,
+  "est_loc": 10,
+  "context_tokens": 0,
+  "delegable": true,
+  "dependencies": [],
+  "acceptance_criteria": [],
+  "upstream_context_files": [],
+  "downstream_impact": [
+    "T005",
+    "T006",
+    "T007",
+    "T008",
+    "T009"
+  ]
+}

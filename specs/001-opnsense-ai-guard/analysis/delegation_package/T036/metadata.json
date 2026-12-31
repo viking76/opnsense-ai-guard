@@ -1,0 +1,19 @@
+{
+  "task_id": "T036",
+  "phase": 6,
+  "module": "validation",
+  "priority": "High",
+  "estimate_days": 2.0,
+  "complexity": 4,
+  "est_loc": 260,
+  "context_tokens": 137,
+  "delegable": true,
+  "dependencies": [
+    "T033",
+    "T034",
+    "T035"
+  ],
+  "acceptance_criteria": [],
+  "upstream_context_files": [],
+  "downstream_impact": []
+}

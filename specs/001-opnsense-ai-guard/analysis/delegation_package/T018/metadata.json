@@ -1,0 +1,22 @@
+{
+  "task_id": "T018",
+  "phase": 3,
+  "module": "docs",
+  "priority": "Medium",
+  "estimate_days": 0.5,
+  "complexity": 1,
+  "est_loc": 10,
+  "context_tokens": 0,
+  "delegable": true,
+  "dependencies": [
+    "T017"
+  ],
+  "acceptance_criteria": [],
+  "upstream_context_files": [],
+  "downstream_impact": [
+    "T019",
+    "T020",
+    "T021",
+    "T022"
+  ]
+}

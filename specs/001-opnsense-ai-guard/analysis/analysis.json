@@ -1,0 +1,2315 @@
+{
+  "meta": {
+    "analyzed_at": "2026-12-31T01:22:31.615817",
+    "tasks_file": "specs/001-opnsense-ai-guard/tasks.md",
+    "version": "0.1.0",
+    "thresholds": {
+      "complexity": 5,
+      "context": 100000
+    }
+  },
+  "tasks": [
+    {
+      "id": "T001",
+      "phase": 0,
+      "module": "research",
+      "priority": "High",
+      "dependencies": [],
+      "estimate_days": 0.5,
+      "description": "Cr\u00e9er `specs/001-opnsense-ai-guard/research.md` et figer la version OPNsense/FreeBSD et le syst\u00e8me de build.",
+      "acceptance_criteria": [],
+      "status": "COMPLETED",
+      "implementation_path": null,
+      "parallel": false,
+      "user_story": null,
+      "score": {
+        "complexity": 1,
+        "est_loc": 10,
+        "context_tokens": 0,
+        "confidence": 0.65,
+        "complexity_breakdown": 1,
+        "loc_breakdown": {
+          "base_velocity": 30,
+          "estimate_days": 0.5,
+          "pattern_factor": 0.2,
+          "criteria_factor": 1.0,
+          "deps_factor": 1.0,
+          "base_loc": 15.0
+        },
+        "context_breakdown": 0
+      },
+      "upstream_context": [],
+      "downstream_impact": [
+        "T005",
+        "T006",
+        "T007",
+        "T008",
+        "T009"
+      ],
+      "critical_path_weight": 0.0,
+      "delegable": true,
+      "context_package_path": "analysis/delegation_package/T001/"
+    },
+    {
+      "id": "T002",
+      "phase": 0,
+      "module": "research",
+      "priority": "Medium",
+      "dependencies": [],
+      "estimate_days": 0.5,
+      "description": "[P] Comparer l\u2019int\u00e9gration Suricata via plugin compatible et via port personnalis\u00e9.",
+      "acceptance_criteria": [],
+      "status": "COMPLETED",
+      "implementation_path": null,
+      "parallel": true,
+      "user_story": null,
+      "score": {
+        "complexity": 2,
+        "est_loc": 15,
+        "context_tokens": 0,
+        "confidence": 0.65,
+        "complexity_breakdown": 2,
+        "loc_breakdown": {
+          "base_velocity": 30,
+          "estimate_days": 0.5,
+          "pattern_factor": 1.0,
+          "criteria_factor": 1.0,
+          "deps_factor": 1.0,
+          "base_loc": 15.0
+        },
+        "context_breakdown": 0
+      },
+      "upstream_context": [],
+      "downstream_impact": [
+        "T005",
+        "T006",
+        "T007",
+        "T008",
+        "T009"
+      ],
+      "critical_path_weight": 0.0,
+      "delegable": true,
+      "context_package_path": "analysis/delegation_package/T002/"
+    },
+    {
+      "id": "T003",
+      "phase": 0,
+      "module": "ai",
+      "priority": "Medium",
+      "dependencies": [],
+      "estimate_days": 0.5,
+      "description": "[P] D\u00e9finir les algorithmes d\u2019IA locale l\u00e9g\u00e8re, les entr\u00e9es et l\u2019empreinte m\u00e9moire.",
+      "acceptance_criteria": [],
+      "status": "COMPLETED",
+      "implementation_path": null,
+      "parallel": true,
+      "user_story": null,
+      "score": {
+        "complexity": 2,
+        "est_loc": 50,
+        "context_tokens": 0,
+        "confidence": 0.6,
+        "complexity_breakdown": 2,
+        "loc_breakdown": {
+          "base_velocity": 100,
+          "estimate_days": 0.5,
+          "pattern_factor": 1.0,
+          "criteria_factor": 1.0,
+          "deps_factor": 1.0,
+          "base_loc": 50.0
+        },
+        "context_breakdown": 0
+      },
+      "upstream_context": [],
+      "downstream_impact": [
+        "T005",
+        "T006",
+        "T007",
+        "T008",
+        "T009"
+      ],
+      "critical_path_weight": 0.0,
+      "delegable": true,
+      "context_package_path": "analysis/delegation_package/T003/"
+    },
+    {
+      "id": "T004",
+      "phase": 0,
+      "module": "research",
+      "priority": "Medium",
+      "dependencies": [],
+      "estimate_days": 0.5,
+      "description": "[P] Confirmer le mat\u00e9riel de r\u00e9f\u00e9rence, les interfaces r\u00e9seau et la strat\u00e9gie de mise \u00e0 jour.",
+      "acceptance_criteria": [],
+      "status": "COMPLETED",
+      "implementation_path": null,
+      "parallel": true,
+      "user_story": null,
+      "score": {
+        "complexity": 2,
+        "est_loc": 15,
+        "context_tokens": 0,
+        "confidence": 0.65,
+        "complexity_breakdown": 2,
+        "loc_breakdown": {
+          "base_velocity": 30,
+          "estimate_days": 0.5,
+          "pattern_factor": 1.0,
+          "criteria_factor": 1.0,
+          "deps_factor": 1.0,
+          "base_loc": 15.0
+        },
+        "context_breakdown": 0
+      },
+      "upstream_context": [],
+      "downstream_impact": [
+        "T005",
+        "T006",
+        "T007",
+        "T008",
+        "T009"
+      ],
+      "critical_path_weight": 0.0,
+      "delegable": true,
+      "context_package_path": "analysis/delegation_package/T004/"
+    },
+    {
+      "id": "T005",
+      "phase": 1,
+      "module": "design",
+      "priority": "High",
+      "dependencies": [
+        "T001",
+        "T002",
+        "T003",
+        "T004"
+      ],
+      "estimate_days": 1.0,
+      "description": "Produire `architecture.md`, `data-model.md`, `quickstart.md` et `contracts/`, apr\u00e8s T001 \u00e0 T004.",
+      "acceptance_criteria": [],
+      "status": "COMPLETED",
+      "implementation_path": null,
+      "parallel": false,
+      "user_story": null,
+      "score": {
+        "complexity": 6,
+        "est_loc": 140,
+        "context_tokens": 0,
+        "confidence": 0.6,
+        "complexity_breakdown": 6,
+        "loc_breakdown": {
+          "base_velocity": 100,
+          "estimate_days": 1.0,
+          "pattern_factor": 1.0,
+          "criteria_factor": 1.0,
+          "deps_factor": 1.4,
+          "base_loc": 100.0
+        },
+        "context_breakdown": 0
+      },
+      "upstream_context": [],
+      "downstream_impact": [
+        "T006",
+        "T007",
+        "T008",
+        "T009",
+        "T010",
+        "T011",
+        "T012"
+      ],
+      "critical_path_weight": 0.0,
+      "delegable": false,
+      "context_package_path": null
+    },
+    {
+      "id": "T006",
+      "phase": 2,
+      "module": "build",
+      "priority": "High",
+      "dependencies": [
+        "T005"
+      ],
+      "estimate_days": 0.5,
+      "description": "Cr\u00e9er l\u2019arborescence propos\u00e9e `build/` et `tests/` selon `plan.md`.",
+      "acceptance_criteria": [],
+      "status": "COMPLETED",
+      "implementation_path": null,
+      "parallel": false,
+      "user_story": null,
+      "score": {
+        "complexity": 3,
+        "est_loc": 33,
+        "context_tokens": 0,
+        "confidence": 0.6,
+        "complexity_breakdown": 3,
+        "loc_breakdown": {
+          "base_velocity": 100,
+          "estimate_days": 0.5,
+          "pattern_factor": 0.6,
+          "criteria_factor": 1.0,
+          "deps_factor": 1.1,
+          "base_loc": 50.0
+        },
+        "context_breakdown": 0
+      },
+      "upstream_context": [],
+      "downstream_impact": [
+        "T007",
+        "T008",
+        "T009",
+        "T010",
+        "T011",
+        "T012",
+        "T013",
+        "T014"
+      ],
+      "critical_path_weight": 0.0,
+      "delegable": true,
+      "context_package_path": "analysis/delegation_package/T006/"
+    },
+    {
+      "id": "T007",
+      "phase": 2,
+      "module": "build",
+      "priority": "High",
+      "dependencies": [
+        "T006"
+      ],
+      "estimate_days": 3.0,
+      "description": "Impl\u00e9menter le master de build unique en Rust dans `build/src/` avec les commandes build, test, verify et clean.",
+      "acceptance_criteria": [],
+      "status": "COMPLETED",
+      "implementation_path": null,
+      "parallel": false,
+      "user_story": null,
+      "score": {
+        "complexity": 3,
+        "est_loc": 198,
+        "context_tokens": 0,
+        "confidence": 0.6,
+        "complexity_breakdown": 3,
+        "loc_breakdown": {
+          "base_velocity": 100,
+          "estimate_days": 3.0,
+          "pattern_factor": 0.6,
+          "criteria_factor": 1.0,
+          "deps_factor": 1.1,
+          "base_loc": 300.0
+        },
+        "context_breakdown": 0
+      },
+      "upstream_context": [],
+      "downstream_impact": [
+        "T010",
+        "T011",
+        "T012",
+        "T013",
+        "T014",
+        "T015"
+      ],
+      "critical_path_weight": 0.0,
+      "delegable": true,
+      "context_package_path": "analysis/delegation_package/T007/"
+    },
+    {
+      "id": "T008",
+      "phase": 2,
+      "module": "build",
+      "priority": "High",
+      "dependencies": [
+        "T006"
+      ],
+      "estimate_days": 1.0,
+      "description": "Cr\u00e9er le manifeste de build avec versions, d\u00e9pendances, options et cible x86_64.",
+      "acceptance_criteria": [],
+      "status": "COMPLETED",
+      "implementation_path": null,
+      "parallel": false,
+      "user_story": null,
+      "score": {
+        "complexity": 4,
+        "est_loc": 110,
+        "context_tokens": 0,
+        "confidence": 0.6,
+        "complexity_breakdown": 4,
+        "loc_breakdown": {
+          "base_velocity": 100,
+          "estimate_days": 1.0,
+          "pattern_factor": 1.0,
+          "criteria_factor": 1.0,
+          "deps_factor": 1.1,
+          "base_loc": 100.0
+        },
+        "context_breakdown": 0
+      },
+      "upstream_context": [],
+      "downstream_impact": [
+        "T010",
+        "T011",
+        "T013",
+        "T014",
+        "T015"
+      ],
+      "critical_path_weight": 0.0,
+      "delegable": true,
+      "context_package_path": "analysis/delegation_package/T008/"
+    },
+    {
+      "id": "T009",
+      "phase": 2,
+      "module": "build",
+      "priority": "Medium",
+      "dependencies": [
+        "T006"
+      ],
+      "estimate_days": 1.0,
+      "description": "Encapsuler les scripts OPNsense/FreeBSD existants dans `build/scripts/`.",
+      "acceptance_criteria": [],
+      "status": "COMPLETED",
+      "implementation_path": null,
+      "parallel": false,
+      "user_story": null,
+      "score": {
+        "complexity": 4,
+        "est_loc": 110,
+        "context_tokens": 0,
+        "confidence": 0.6,
+        "complexity_breakdown": 4,
+        "loc_breakdown": {
+          "base_velocity": 100,
+          "estimate_days": 1.0,
+          "pattern_factor": 1.0,
+          "criteria_factor": 1.0,
+          "deps_factor": 1.1,
+          "base_loc": 100.0
+        },
+        "context_breakdown": 0
+      },
+      "upstream_context": [],
+      "downstream_impact": [
+        "T010",
+        "T013",
+        "T014",
+        "T015"
+      ],
+      "critical_path_weight": 0.0,
+      "delegable": true,
+      "context_package_path": "analysis/delegation_package/T009/"
+    },
+    {
+      "id": "T010",
+      "phase": 2,
+      "module": "build",
+      "priority": "High",
+      "dependencies": [
+        "T007",
+        "T008",
+        "T009"
+      ],
+      "estimate_days": 1.0,
+      "description": "Ajouter les journaux, codes d\u2019erreur et l\u2019arr\u00eat propre en cas d\u2019\u00e9chec dans le master.",
+      "acceptance_criteria": [],
+      "status": "COMPLETED",
+      "implementation_path": null,
+      "parallel": false,
+      "user_story": null,
+      "score": {
+        "complexity": 5,
+        "est_loc": 130,
+        "context_tokens": 0,
+        "confidence": 0.6,
+        "complexity_breakdown": 5,
+        "loc_breakdown": {
+          "base_velocity": 100,
+          "estimate_days": 1.0,
+          "pattern_factor": 1.0,
+          "criteria_factor": 1.0,
+          "deps_factor": 1.3,
+          "base_loc": 100.0
+        },
+        "context_breakdown": 0
+      },
+      "upstream_context": [],
+      "downstream_impact": [
+        "T013",
+        "T014",
+        "T015",
+        "T016"
+      ],
+      "critical_path_weight": 0.0,
+      "delegable": true,
+      "context_package_path": "analysis/delegation_package/T010/"
+    },
+    {
+      "id": "T011",
+      "phase": 2,
+      "module": "build",
+      "priority": "Medium",
+      "dependencies": [
+        "T007",
+        "T008"
+      ],
+      "estimate_days": 1.0,
+      "description": "[P] Ajouter les tests de build reproductible dans `tests/build/`.",
+      "acceptance_criteria": [],
+      "status": "COMPLETED",
+      "implementation_path": null,
+      "parallel": true,
+      "user_story": null,
+      "score": {
+        "complexity": 4,
+        "est_loc": 72,
+        "context_tokens": 0,
+        "confidence": 0.6,
+        "complexity_breakdown": 4,
+        "loc_breakdown": {
+          "base_velocity": 100,
+          "estimate_days": 1.0,
+          "pattern_factor": 0.6,
+          "criteria_factor": 1.0,
+          "deps_factor": 1.2,
+          "base_loc": 100.0
+        },
+        "context_breakdown": 0
+      },
+      "upstream_context": [],
+      "downstream_impact": [
+        "T013",
+        "T014",
+        "T015",
+        "T016"
+      ],
+      "critical_path_weight": 0.0,
+      "delegable": true,
+      "context_package_path": "analysis/delegation_package/T011/"
+    },
+    {
+      "id": "T012",
+      "phase": 2,
+      "module": "docs",
+      "priority": "Low",
+      "dependencies": [
+        "T007"
+      ],
+      "estimate_days": 0.5,
+      "description": "[P] Mettre \u00e0 jour `docs/BUILD.md` avec l\u2019usage du master.",
+      "acceptance_criteria": [],
+      "status": "COMPLETED",
+      "implementation_path": null,
+      "parallel": true,
+      "user_story": null,
+      "score": {
+        "complexity": 3,
+        "est_loc": 22,
+        "context_tokens": 0,
+        "confidence": 0.65,
+        "complexity_breakdown": 3,
+        "loc_breakdown": {
+          "base_velocity": 40,
+          "estimate_days": 0.5,
+          "pattern_factor": 1.0,
+          "criteria_factor": 1.0,
+          "deps_factor": 1.1,
+          "base_loc": 20.0
+        },
+        "context_breakdown": 0
+      },
+      "upstream_context": [],
+      "downstream_impact": [
+        "T013",
+        "T014",
+        "T015",
+        "T016"
+      ],
+      "critical_path_weight": 0.0,
+      "delegable": true,
+      "context_package_path": "analysis/delegation_package/T012/"
+    },
+    {
+      "id": "T013",
+      "phase": 3,
+      "module": "iso",
+      "priority": "High",
+      "dependencies": [
+        "T010",
+        "T011",
+        "T012"
+      ],
+      "estimate_days": 1.0,
+      "description": "[P] [US1] Ajouter les tests de boot et d\u2019installation ISO dans `tests/iso/`.",
+      "acceptance_criteria": [],
+      "status": "COMPLETED",
+      "implementation_path": null,
+      "parallel": true,
+      "user_story": "US1",
+      "score": {
+        "complexity": 5,
+        "est_loc": 78,
+        "context_tokens": 0,
+        "confidence": 0.6,
+        "complexity_breakdown": 5,
+        "loc_breakdown": {
+          "base_velocity": 100,
+          "estimate_days": 1.0,
+          "pattern_factor": 0.6,
+          "criteria_factor": 1.0,
+          "deps_factor": 1.3,
+          "base_loc": 100.0
+        },
+        "context_breakdown": 0
+      },
+      "upstream_context": [],
+      "downstream_impact": [
+        "T015",
+        "T016",
+        "T017"
+      ],
+      "critical_path_weight": 0.0,
+      "delegable": true,
+      "context_package_path": "analysis/delegation_package/T013/"
+    },
+    {
+      "id": "T014",
+      "phase": 3,
+      "module": "iso",
+      "priority": "High",
+      "dependencies": [
+        "T010",
+        "T011",
+        "T012"
+      ],
+      "estimate_days": 1.0,
+      "description": "[P] [US1] Ajouter les tests routage, NAT, VLAN et filtrage dans `tests/iso/`.",
+      "acceptance_criteria": [],
+      "status": "COMPLETED",
+      "implementation_path": null,
+      "parallel": true,
+      "user_story": "US1",
+      "score": {
+        "complexity": 5,
+        "est_loc": 78,
+        "context_tokens": 0,
+        "confidence": 0.6,
+        "complexity_breakdown": 5,
+        "loc_breakdown": {
+          "base_velocity": 100,
+          "estimate_days": 1.0,
+          "pattern_factor": 0.6,
+          "criteria_factor": 1.0,
+          "deps_factor": 1.3,
+          "base_loc": 100.0
+        },
+        "context_breakdown": 0
+      },
+      "upstream_context": [],
+      "downstream_impact": [
+        "T015",
+        "T016",
+        "T017"
+      ],
+      "critical_path_weight": 0.0,
+      "delegable": true,
+      "context_package_path": "analysis/delegation_package/T014/"
+    },
+    {
+      "id": "T015",
+      "phase": 3,
+      "module": "iso",
+      "priority": "High",
+      "dependencies": [
+        "T013",
+        "T014"
+      ],
+      "estimate_days": 3.0,
+      "description": "[US1] Impl\u00e9menter l\u2019assemblage de l\u2019ISO OPNsense x86_64 UEFI dans le master de build.",
+      "acceptance_criteria": [],
+      "status": "COMPLETED",
+      "implementation_path": null,
+      "parallel": false,
+      "user_story": "US1",
+      "score": {
+        "complexity": 5,
+        "est_loc": 360,
+        "context_tokens": 0,
+        "confidence": 0.6,
+        "complexity_breakdown": 5,
+        "loc_breakdown": {
+          "base_velocity": 100,
+          "estimate_days": 3.0,
+          "pattern_factor": 1.0,
+          "criteria_factor": 1.0,
+          "deps_factor": 1.2,
+          "base_loc": 300.0
+        },
+        "context_breakdown": 0
+      },
+      "upstream_context": [],
+      "downstream_impact": [
+        "T016",
+        "T017",
+        "T018"
+      ],
+      "critical_path_weight": 0.0,
+      "delegable": true,
+      "context_package_path": "analysis/delegation_package/T015/"
+    },
+    {
+      "id": "T016",
+      "phase": 3,
+      "module": "firewall",
+      "priority": "High",
+      "dependencies": [
+        "T015"
+      ],
+      "estimate_days": 2.0,
+      "description": "[US1] Configurer routage, NAT, VLAN et r\u00e8gles pare-feu via l\u2019int\u00e9gration OPNsense confirm\u00e9e.",
+      "acceptance_criteria": [],
+      "status": "COMPLETED",
+      "implementation_path": null,
+      "parallel": false,
+      "user_story": "US1",
+      "score": {
+        "complexity": 3,
+        "est_loc": 88,
+        "context_tokens": 0,
+        "confidence": 0.6,
+        "complexity_breakdown": 3,
+        "loc_breakdown": {
+          "base_velocity": 100,
+          "estimate_days": 2.0,
+          "pattern_factor": 0.4,
+          "criteria_factor": 1.0,
+          "deps_factor": 1.1,
+          "base_loc": 200.0
+        },
+        "context_breakdown": 0
+      },
+      "upstream_context": [],
+      "downstream_impact": [
+        "T017",
+        "T018",
+        "T019",
+        "T020"
+      ],
+      "critical_path_weight": 0.0,
+      "delegable": true,
+      "context_package_path": "analysis/delegation_package/T016/"
+    },
+    {
+      "id": "T017",
+      "phase": 3,
+      "module": "iso",
+      "priority": "High",
+      "dependencies": [
+        "T016"
+      ],
+      "estimate_days": 2.0,
+      "description": "[US1] Impl\u00e9menter l\u2019installation et la configuration initiale avec administration web OPNsense.",
+      "acceptance_criteria": [],
+      "status": "COMPLETED",
+      "implementation_path": null,
+      "parallel": false,
+      "user_story": "US1",
+      "score": {
+        "complexity": 4,
+        "est_loc": 220,
+        "context_tokens": 0,
+        "confidence": 0.6,
+        "complexity_breakdown": 4,
+        "loc_breakdown": {
+          "base_velocity": 100,
+          "estimate_days": 2.0,
+          "pattern_factor": 1.0,
+          "criteria_factor": 1.0,
+          "deps_factor": 1.1,
+          "base_loc": 200.0
+        },
+        "context_breakdown": 0
+      },
+      "upstream_context": [],
+      "downstream_impact": [
+        "T018",
+        "T019",
+        "T020",
+        "T021"
+      ],
+      "critical_path_weight": 0.0,
+      "delegable": true,
+      "context_package_path": "analysis/delegation_package/T017/"
+    },
+    {
+      "id": "T018",
+      "phase": 3,
+      "module": "docs",
+      "priority": "Medium",
+      "dependencies": [
+        "T017"
+      ],
+      "estimate_days": 0.5,
+      "description": "[US1] Documenter la sauvegarde et la restauration dans `docs/`.",
+      "acceptance_criteria": [],
+      "status": "COMPLETED",
+      "implementation_path": null,
+      "parallel": false,
+      "user_story": "US1",
+      "score": {
+        "complexity": 1,
+        "est_loc": 10,
+        "context_tokens": 0,
+        "confidence": 0.65,
+        "complexity_breakdown": 1,
+        "loc_breakdown": {
+          "base_velocity": 40,
+          "estimate_days": 0.5,
+          "pattern_factor": 0.3,
+          "criteria_factor": 1.0,
+          "deps_factor": 1.1,
+          "base_loc": 20.0
+        },
+        "context_breakdown": 0
+      },
+      "upstream_context": [],
+      "downstream_impact": [
+        "T019",
+        "T020",
+        "T021",
+        "T022"
+      ],
+      "critical_path_weight": 0.0,
+      "delegable": true,
+      "context_package_path": "analysis/delegation_package/T018/"
+    },
+    {
+      "id": "T019",
+      "phase": 4,
+      "module": "ids",
+      "priority": "High",
+      "dependencies": [
+        "T018"
+      ],
+      "estimate_days": 1.0,
+      "description": "[P] [US2] Ajouter les tests de d\u00e9tection Suricata dans `tests/ids/`.",
+      "acceptance_criteria": [],
+      "status": "COMPLETED",
+      "implementation_path": null,
+      "parallel": true,
+      "user_story": "US2",
+      "score": {
+        "complexity": 2,
+        "est_loc": 66,
+        "context_tokens": 0,
+        "confidence": 0.6,
+        "complexity_breakdown": 2,
+        "loc_breakdown": {
+          "base_velocity": 100,
+          "estimate_days": 1.0,
+          "pattern_factor": 0.6,
+          "criteria_factor": 1.0,
+          "deps_factor": 1.1,
+          "base_loc": 100.0
+        },
+        "context_breakdown": 0
+      },
+      "upstream_context": [],
+      "downstream_impact": [
+        "T021",
+        "T022",
+        "T023"
+      ],
+      "critical_path_weight": 0.0,
+      "delegable": true,
+      "context_package_path": "analysis/delegation_package/T019/"
+    },
+    {
+      "id": "T020",
+      "phase": 4,
+      "module": "ids",
+      "priority": "High",
+      "dependencies": [
+        "T018"
+      ],
+      "estimate_days": 1.0,
+      "description": "[P] [US2] Ajouter les tests de blocage IPS dans `tests/ids/`.",
+      "acceptance_criteria": [],
+      "status": "COMPLETED",
+      "implementation_path": null,
+      "parallel": true,
+      "user_story": "US2",
+      "score": {
+        "complexity": 2,
+        "est_loc": 66,
+        "context_tokens": 0,
+        "confidence": 0.6,
+        "complexity_breakdown": 2,
+        "loc_breakdown": {
+          "base_velocity": 100,
+          "estimate_days": 1.0,
+          "pattern_factor": 0.6,
+          "criteria_factor": 1.0,
+          "deps_factor": 1.1,
+          "base_loc": 100.0
+        },
+        "context_breakdown": 0
+      },
+      "upstream_context": [],
+      "downstream_impact": [
+        "T021",
+        "T022",
+        "T023"
+      ],
+      "critical_path_weight": 0.0,
+      "delegable": true,
+      "context_package_path": "analysis/delegation_package/T020/"
+    },
+    {
+      "id": "T021",
+      "phase": 4,
+      "module": "ids",
+      "priority": "High",
+      "dependencies": [
+        "T019",
+        "T020"
+      ],
+      "estimate_days": 2.0,
+      "description": "[US2] Int\u00e9grer Suricata selon le choix document\u00e9 dans `research.md`.",
+      "acceptance_criteria": [],
+      "status": "COMPLETED",
+      "implementation_path": null,
+      "parallel": false,
+      "user_story": "US2",
+      "score": {
+        "complexity": 3,
+        "est_loc": 72,
+        "context_tokens": 0,
+        "confidence": 0.6,
+        "complexity_breakdown": 3,
+        "loc_breakdown": {
+          "base_velocity": 100,
+          "estimate_days": 2.0,
+          "pattern_factor": 0.3,
+          "criteria_factor": 1.0,
+          "deps_factor": 1.2,
+          "base_loc": 200.0
+        },
+        "context_breakdown": 0
+      },
+      "upstream_context": [],
+      "downstream_impact": [
+        "T022",
+        "T023",
+        "T024"
+      ],
+      "critical_path_weight": 0.0,
+      "delegable": true,
+      "context_package_path": "analysis/delegation_package/T021/"
+    },
+    {
+      "id": "T022",
+      "phase": 4,
+      "module": "ids",
+      "priority": "High",
+      "dependencies": [
+        "T021"
+      ],
+      "estimate_days": 1.0,
+      "description": "[US2] Configurer le mode IDS et la gestion des signatures.",
+      "acceptance_criteria": [],
+      "status": "COMPLETED",
+      "implementation_path": null,
+      "parallel": false,
+      "user_story": "US2",
+      "score": {
+        "complexity": 2,
+        "est_loc": 44,
+        "context_tokens": 0,
+        "confidence": 0.6,
+        "complexity_breakdown": 2,
+        "loc_breakdown": {
+          "base_velocity": 100,
+          "estimate_days": 1.0,
+          "pattern_factor": 0.4,
+          "criteria_factor": 1.0,
+          "deps_factor": 1.1,
+          "base_loc": 100.0
+        },
+        "context_breakdown": 0
+      },
+      "upstream_context": [],
+      "downstream_impact": [
+        "T023",
+        "T024",
+        "T025",
+        "T026",
+        "T027"
+      ],
+      "critical_path_weight": 0.0,
+      "delegable": true,
+      "context_package_path": "analysis/delegation_package/T022/"
+    },
+    {
+      "id": "T023",
+      "phase": 4,
+      "module": "ids",
+      "priority": "High",
+      "dependencies": [
+        "T022"
+      ],
+      "estimate_days": 2.0,
+      "description": "[US2] Configurer le mode IPS avec r\u00e8gles de blocage valid\u00e9es par un administrateur.",
+      "acceptance_criteria": [],
+      "status": "COMPLETED",
+      "implementation_path": null,
+      "parallel": false,
+      "user_story": "US2",
+      "score": {
+        "complexity": 2,
+        "est_loc": 88,
+        "context_tokens": 0,
+        "confidence": 0.6,
+        "complexity_breakdown": 2,
+        "loc_breakdown": {
+          "base_velocity": 100,
+          "estimate_days": 2.0,
+          "pattern_factor": 0.4,
+          "criteria_factor": 1.0,
+          "deps_factor": 1.1,
+          "base_loc": 200.0
+        },
+        "context_breakdown": 0
+      },
+      "upstream_context": [],
+      "downstream_impact": [
+        "T024",
+        "T025",
+        "T026",
+        "T027",
+        "T028"
+      ],
+      "critical_path_weight": 0.0,
+      "delegable": true,
+      "context_package_path": "analysis/delegation_package/T023/"
+    },
+    {
+      "id": "T024",
+      "phase": 4,
+      "module": "ids",
+      "priority": "High",
+      "dependencies": [
+        "T023"
+      ],
+      "estimate_days": 1.0,
+      "description": "[US2] Centraliser les alertes Suricata et les journaux du pare-feu pour consultation.",
+      "acceptance_criteria": [],
+      "status": "COMPLETED",
+      "implementation_path": null,
+      "parallel": false,
+      "user_story": "US2",
+      "score": {
+        "complexity": 3,
+        "est_loc": 110,
+        "context_tokens": 0,
+        "confidence": 0.6,
+        "complexity_breakdown": 3,
+        "loc_breakdown": {
+          "base_velocity": 100,
+          "estimate_days": 1.0,
+          "pattern_factor": 1.0,
+          "criteria_factor": 1.0,
+          "deps_factor": 1.1,
+          "base_loc": 100.0
+        },
+        "context_breakdown": 0
+      },
+      "upstream_context": [],
+      "downstream_impact": [
+        "T025",
+        "T026",
+        "T027",
+        "T028",
+        "T029"
+      ],
+      "critical_path_weight": 0.0,
+      "delegable": true,
+      "context_package_path": "analysis/delegation_package/T024/"
+    },
+    {
+      "id": "T025",
+      "phase": 5,
+      "module": "ai",
+      "priority": "High",
+      "dependencies": [
+        "T024"
+      ],
+      "estimate_days": 1.0,
+      "description": "[P] [US3] Ajouter les tests d\u2019absence d\u2019appels externes dans `tests/ai/`.",
+      "acceptance_criteria": [],
+      "status": "COMPLETED",
+      "implementation_path": null,
+      "parallel": true,
+      "user_story": "US3",
+      "score": {
+        "complexity": 2,
+        "est_loc": 66,
+        "context_tokens": 0,
+        "confidence": 0.6,
+        "complexity_breakdown": 2,
+        "loc_breakdown": {
+          "base_velocity": 100,
+          "estimate_days": 1.0,
+          "pattern_factor": 0.6,
+          "criteria_factor": 1.0,
+          "deps_factor": 1.1,
+          "base_loc": 100.0
+        },
+        "context_breakdown": 0
+      },
+      "upstream_context": [],
+      "downstream_impact": [
+        "T028",
+        "T029",
+        "T030"
+      ],
+      "critical_path_weight": 0.0,
+      "delegable": true,
+      "context_package_path": "analysis/delegation_package/T025/"
+    },
+    {
+      "id": "T026",
+      "phase": 5,
+      "module": "ai",
+      "priority": "High",
+      "dependencies": [
+        "T024"
+      ],
+      "estimate_days": 1.0,
+      "description": "[P] [US3] Ajouter les tests d\u2019absence de blocage automatique par l\u2019IA dans `tests/ai/`.",
+      "acceptance_criteria": [],
+      "status": "COMPLETED",
+      "implementation_path": null,
+      "parallel": true,
+      "user_story": "US3",
+      "score": {
+        "complexity": 2,
+        "est_loc": 66,
+        "context_tokens": 0,
+        "confidence": 0.6,
+        "complexity_breakdown": 2,
+        "loc_breakdown": {
+          "base_velocity": 100,
+          "estimate_days": 1.0,
+          "pattern_factor": 0.6,
+          "criteria_factor": 1.0,
+          "deps_factor": 1.1,
+          "base_loc": 100.0
+        },
+        "context_breakdown": 0
+      },
+      "upstream_context": [],
+      "downstream_impact": [
+        "T028",
+        "T029",
+        "T030"
+      ],
+      "critical_path_weight": 0.0,
+      "delegable": true,
+      "context_package_path": "analysis/delegation_package/T026/"
+    },
+    {
+      "id": "T027",
+      "phase": 5,
+      "module": "ai",
+      "priority": "Medium",
+      "dependencies": [
+        "T024"
+      ],
+      "estimate_days": 1.0,
+      "description": "[P] [US3] Ajouter les tests des scores, corr\u00e9lations et r\u00e9sum\u00e9s dans `tests/ai/`.",
+      "acceptance_criteria": [],
+      "status": "COMPLETED",
+      "implementation_path": null,
+      "parallel": true,
+      "user_story": "US3",
+      "score": {
+        "complexity": 2,
+        "est_loc": 66,
+        "context_tokens": 0,
+        "confidence": 0.6,
+        "complexity_breakdown": 2,
+        "loc_breakdown": {
+          "base_velocity": 100,
+          "estimate_days": 1.0,
+          "pattern_factor": 0.6,
+          "criteria_factor": 1.0,
+          "deps_factor": 1.1,
+          "base_loc": 100.0
+        },
+        "context_breakdown": 0
+      },
+      "upstream_context": [],
+      "downstream_impact": [
+        "T028",
+        "T029",
+        "T030"
+      ],
+      "critical_path_weight": 0.0,
+      "delegable": true,
+      "context_package_path": "analysis/delegation_package/T027/"
+    },
+    {
+      "id": "T028",
+      "phase": 5,
+      "module": "ai",
+      "priority": "High",
+      "dependencies": [
+        "T025",
+        "T026",
+        "T027"
+      ],
+      "estimate_days": 3.0,
+      "description": "[US3] Impl\u00e9menter la d\u00e9tection d\u2019anomalies statistiques \u00e0 partir des journaux locaux.",
+      "acceptance_criteria": [],
+      "status": "COMPLETED",
+      "implementation_path": null,
+      "parallel": false,
+      "user_story": "US3",
+      "score": {
+        "complexity": 4,
+        "est_loc": 390,
+        "context_tokens": 0,
+        "confidence": 0.6,
+        "complexity_breakdown": 4,
+        "loc_breakdown": {
+          "base_velocity": 100,
+          "estimate_days": 3.0,
+          "pattern_factor": 1.0,
+          "criteria_factor": 1.0,
+          "deps_factor": 1.3,
+          "base_loc": 300.0
+        },
+        "context_breakdown": 0
+      },
+      "upstream_context": [],
+      "downstream_impact": [
+        "T029",
+        "T030",
+        "T031"
+      ],
+      "critical_path_weight": 0.0,
+      "delegable": true,
+      "context_package_path": "analysis/delegation_package/T028/"
+    },
+    {
+      "id": "T029",
+      "phase": 5,
+      "module": "ai",
+      "priority": "High",
+      "dependencies": [
+        "T028"
+      ],
+      "estimate_days": 2.0,
+      "description": "[US3] Impl\u00e9menter la corr\u00e9lation des alertes et le regroupement en incidents.",
+      "acceptance_criteria": [],
+      "status": "COMPLETED",
+      "implementation_path": null,
+      "parallel": false,
+      "user_story": "US3",
+      "score": {
+        "complexity": 3,
+        "est_loc": 220,
+        "context_tokens": 0,
+        "confidence": 0.6,
+        "complexity_breakdown": 3,
+        "loc_breakdown": {
+          "base_velocity": 100,
+          "estimate_days": 2.0,
+          "pattern_factor": 1.0,
+          "criteria_factor": 1.0,
+          "deps_factor": 1.1,
+          "base_loc": 200.0
+        },
+        "context_breakdown": 0
+      },
+      "upstream_context": [],
+      "downstream_impact": [
+        "T030",
+        "T031",
+        "T032"
+      ],
+      "critical_path_weight": 0.0,
+      "delegable": true,
+      "context_package_path": "analysis/delegation_package/T029/"
+    },
+    {
+      "id": "T030",
+      "phase": 5,
+      "module": "ai",
+      "priority": "Medium",
+      "dependencies": [
+        "T029"
+      ],
+      "estimate_days": 2.0,
+      "description": "[US3] Impl\u00e9menter les r\u00e9sum\u00e9s extractifs et recommandations de triage.",
+      "acceptance_criteria": [],
+      "status": "COMPLETED",
+      "implementation_path": null,
+      "parallel": false,
+      "user_story": "US3",
+      "score": {
+        "complexity": 3,
+        "est_loc": 220,
+        "context_tokens": 0,
+        "confidence": 0.6,
+        "complexity_breakdown": 3,
+        "loc_breakdown": {
+          "base_velocity": 100,
+          "estimate_days": 2.0,
+          "pattern_factor": 1.0,
+          "criteria_factor": 1.0,
+          "deps_factor": 1.1,
+          "base_loc": 200.0
+        },
+        "context_breakdown": 0
+      },
+      "upstream_context": [],
+      "downstream_impact": [
+        "T031",
+        "T032",
+        "T033",
+        "T034",
+        "T035"
+      ],
+      "critical_path_weight": 0.0,
+      "delegable": true,
+      "context_package_path": "analysis/delegation_package/T030/"
+    },
+    {
+      "id": "T031",
+      "phase": 5,
+      "module": "plugin",
+      "priority": "High",
+      "dependencies": [
+        "T030"
+      ],
+      "estimate_days": 3.0,
+      "description": "[US3] Int\u00e9grer les analyses IA dans l\u2019interface d\u2019administration OPNsense.",
+      "acceptance_criteria": [],
+      "status": "COMPLETED",
+      "implementation_path": null,
+      "parallel": false,
+      "user_story": "US3",
+      "score": {
+        "complexity": 3,
+        "est_loc": 330,
+        "context_tokens": 0,
+        "confidence": 0.6,
+        "complexity_breakdown": 3,
+        "loc_breakdown": {
+          "base_velocity": 100,
+          "estimate_days": 3.0,
+          "pattern_factor": 1.0,
+          "criteria_factor": 1.0,
+          "deps_factor": 1.1,
+          "base_loc": 300.0
+        },
+        "context_breakdown": 0
+      },
+      "upstream_context": [],
+      "downstream_impact": [
+        "T032",
+        "T033",
+        "T034",
+        "T035",
+        "T036"
+      ],
+      "critical_path_weight": 0.0,
+      "delegable": true,
+      "context_package_path": "analysis/delegation_package/T031/"
+    },
+    {
+      "id": "T032",
+      "phase": 5,
+      "module": "ai",
+      "priority": "High",
+      "dependencies": [
+        "T031"
+      ],
+      "estimate_days": 1.0,
+      "description": "[US3] Impl\u00e9menter la d\u00e9sactivation de l\u2019IA et le fonctionnement d\u00e9grad\u00e9 s\u00e9curis\u00e9.",
+      "acceptance_criteria": [],
+      "status": "COMPLETED",
+      "implementation_path": null,
+      "parallel": false,
+      "user_story": "US3",
+      "score": {
+        "complexity": 3,
+        "est_loc": 110,
+        "context_tokens": 0,
+        "confidence": 0.6,
+        "complexity_breakdown": 3,
+        "loc_breakdown": {
+          "base_velocity": 100,
+          "estimate_days": 1.0,
+          "pattern_factor": 1.0,
+          "criteria_factor": 1.0,
+          "deps_factor": 1.1,
+          "base_loc": 100.0
+        },
+        "context_breakdown": 0
+      },
+      "upstream_context": [],
+      "downstream_impact": [
+        "T033",
+        "T034",
+        "T035",
+        "T036"
+      ],
+      "critical_path_weight": 0.0,
+      "delegable": true,
+      "context_package_path": "analysis/delegation_package/T032/"
+    },
+    {
+      "id": "T033",
+      "phase": 6,
+      "module": "docs",
+      "priority": "Low",
+      "dependencies": [
+        "T032"
+      ],
+      "estimate_days": 1.0,
+      "description": "[P] Compl\u00e9ter la documentation installation, build et utilisation dans `docs/`.",
+      "acceptance_criteria": [],
+      "status": "COMPLETED",
+      "implementation_path": null,
+      "parallel": true,
+      "user_story": null,
+      "score": {
+        "complexity": 1,
+        "est_loc": 13,
+        "context_tokens": 0,
+        "confidence": 0.65,
+        "complexity_breakdown": 1,
+        "loc_breakdown": {
+          "base_velocity": 40,
+          "estimate_days": 1.0,
+          "pattern_factor": 0.3,
+          "criteria_factor": 1.0,
+          "deps_factor": 1.1,
+          "base_loc": 40.0
+        },
+        "context_breakdown": 0
+      },
+      "upstream_context": [],
+      "downstream_impact": [
+        "T036"
+      ],
+      "critical_path_weight": 0.0,
+      "delegable": true,
+      "context_package_path": "analysis/delegation_package/T033/"
+    },
+    {
+      "id": "T034",
+      "phase": 6,
+      "module": "ai",
+      "priority": "Medium",
+      "dependencies": [
+        "T032"
+      ],
+      "estimate_days": 1.0,
+      "description": "Mesurer la consommation de ressources sur le mat\u00e9riel de r\u00e9f\u00e9rence.",
+      "acceptance_criteria": [],
+      "status": "BLOCKED",
+      "implementation_path": null,
+      "parallel": false,
+      "user_story": null,
+      "score": {
+        "complexity": 3,
+        "est_loc": 110,
+        "context_tokens": 0,
+        "confidence": 0.6,
+        "complexity_breakdown": 3,
+        "loc_breakdown": {
+          "base_velocity": 100,
+          "estimate_days": 1.0,
+          "pattern_factor": 1.0,
+          "criteria_factor": 1.0,
+          "deps_factor": 1.1,
+          "base_loc": 100.0
+        },
+        "context_breakdown": 0
+      },
+      "upstream_context": [],
+      "downstream_impact": [
+        "T036"
+      ],
+      "critical_path_weight": 0.0,
+      "delegable": true,
+      "context_package_path": "analysis/delegation_package/T034/"
+    },
+    {
+      "id": "T035",
+      "phase": 6,
+      "module": "security",
+      "priority": "High",
+      "dependencies": [
+        "T032"
+      ],
+      "estimate_days": 1.0,
+      "description": "R\u00e9aliser la revue de s\u00e9curit\u00e9 : authentification, journalisation et absence de secrets dans l\u2019ISO.",
+      "acceptance_criteria": [],
+      "status": "COMPLETED",
+      "implementation_path": null,
+      "parallel": false,
+      "user_story": null,
+      "score": {
+        "complexity": 4,
+        "est_loc": 110,
+        "context_tokens": 0,
+        "confidence": 0.6,
+        "complexity_breakdown": 4,
+        "loc_breakdown": {
+          "base_velocity": 100,
+          "estimate_days": 1.0,
+          "pattern_factor": 1.0,
+          "criteria_factor": 1.0,
+          "deps_factor": 1.1,
+          "base_loc": 100.0
+        },
+        "context_breakdown": 0
+      },
+      "upstream_context": [],
+      "downstream_impact": [
+        "T036"
+      ],
+      "critical_path_weight": 0.0,
+      "delegable": true,
+      "context_package_path": "analysis/delegation_package/T035/"
+    },
+    {
+      "id": "T036",
+      "phase": 6,
+      "module": "validation",
+      "priority": "High",
+      "dependencies": [
+        "T033",
+        "T034",
+        "T035"
+      ],
+      "estimate_days": 2.0,
+      "description": "Ex\u00e9cuter tous les crit\u00e8res d\u2019acceptation de `SPEC.md` et valider `quickstart.md`.",
+      "acceptance_criteria": [],
+      "status": "BLOCKED",
+      "implementation_path": null,
+      "parallel": false,
+      "user_story": null,
+      "score": {
+        "complexity": 4,
+        "est_loc": 260,
+        "context_tokens": 0,
+        "confidence": 0.6,
+        "complexity_breakdown": 4,
+        "loc_breakdown": {
+          "base_velocity": 100,
+          "estimate_days": 2.0,
+          "pattern_factor": 1.0,
+          "criteria_factor": 1.0,
+          "deps_factor": 1.3,
+          "base_loc": 200.0
+        },
+        "context_breakdown": 0
+      },
+      "upstream_context": [],
+      "downstream_impact": [],
+      "critical_path_weight": 0.0,
+      "delegable": true,
+      "context_package_path": "analysis/delegation_package/T036/"
+    }
+  ],
+  "graph": {
+    "nodes": [
+      "T001",
+      "T002",
+      "T003",
+      "T004",
+      "T005",
+      "T006",
+      "T007",
+      "T008",
+      "T009",
+      "T010",
+      "T011",
+      "T012",
+      "T013",
+      "T014",
+      "T015",
+      "T016",
+      "T017",
+      "T018",
+      "T019",
+      "T020",
+      "T021",
+      "T022",
+      "T023",
+      "T024",
+      "T025",
+      "T026",
+      "T027",
+      "T028",
+      "T029",
+      "T030",
+      "T031",
+      "T032",
+      "T033",
+      "T034",
+      "T035",
+      "T036"
+    ],
+    "edges": [
+      [
+        "T011",
+        "T013"
+      ],
+      [
+        "T002",
+        "T005"
+      ],
+      [
+        "T034",
+        "T036"
+      ],
+      [
+        "T006",
+        "T009"
+      ],
+      [
+        "T011",
+        "T014"
+      ],
+      [
+        "T012",
+        "T013"
+      ],
+      [
+        "T007",
+        "T010"
+      ],
+      [
+        "T020",
+        "T021"
+      ],
+      [
+        "T026",
+        "T028"
+      ],
+      [
+        "T030",
+        "T031"
+      ],
+      [
+        "T024",
+        "T027"
+      ],
+      [
+        "T005",
+        "T006"
+      ],
+      [
+        "T010",
+        "T013"
+      ],
+      [
+        "T029",
+        "T030"
+      ],
+      [
+        "T008",
+        "T010"
+      ],
+      [
+        "T012",
+        "T014"
+      ],
+      [
+        "T023",
+        "T024"
+      ],
+      [
+        "T032",
+        "T033"
+      ],
+      [
+        "T028",
+        "T029"
+      ],
+      [
+        "T006",
+        "T008"
+      ],
+      [
+        "T010",
+        "T014"
+      ],
+      [
+        "T014",
+        "T015"
+      ],
+      [
+        "T021",
+        "T022"
+      ],
+      [
+        "T035",
+        "T036"
+      ],
+      [
+        "T003",
+        "T005"
+      ],
+      [
+        "T031",
+        "T032"
+      ],
+      [
+        "T032",
+        "T034"
+      ],
+      [
+        "T016",
+        "T017"
+      ],
+      [
+        "T007",
+        "T012"
+      ],
+      [
+        "T019",
+        "T021"
+      ],
+      [
+        "T004",
+        "T005"
+      ],
+      [
+        "T032",
+        "T035"
+      ],
+      [
+        "T033",
+        "T036"
+      ],
+      [
+        "T007",
+        "T011"
+      ],
+      [
+        "T013",
+        "T015"
+      ],
+      [
+        "T024",
+        "T025"
+      ],
+      [
+        "T024",
+        "T026"
+      ],
+      [
+        "T008",
+        "T011"
+      ],
+      [
+        "T006",
+        "T007"
+      ],
+      [
+        "T025",
+        "T028"
+      ],
+      [
+        "T009",
+        "T010"
+      ],
+      [
+        "T018",
+        "T020"
+      ],
+      [
+        "T018",
+        "T019"
+      ],
+      [
+        "T022",
+        "T023"
+      ],
+      [
+        "T027",
+        "T028"
+      ],
+      [
+        "T017",
+        "T018"
+      ],
+      [
+        "T015",
+        "T016"
+      ],
+      [
+        "T001",
+        "T005"
+      ]
+    ],
+    "topological_order": [],
+    "critical_path": [],
+    "parallel_groups": [],
+    "cycles": []
+  },
+  "critical_path": {
+    "path": [
+      "T001",
+      "T005",
+      "T006",
+      "T007",
+      "T010",
+      "T013",
+      "T015",
+      "T016",
+      "T017",
+      "T018",
+      "T020",
+      "T021",
+      "T022",
+      "T023",
+      "T024",
+      "T027",
+      "T028",
+      "T029",
+      "T030",
+      "T031",
+      "T032",
+      "T033",
+      "T036"
+    ],
+    "total_days": 36.5,
+    "parallelizable_days": 7.5,
+    "bottleneck_tasks": [
+      "T001",
+      "T002",
+      "T003",
+      "T004",
+      "T005",
+      "T006",
+      "T007",
+      "T008",
+      "T009",
+      "T010",
+      "T011",
+      "T012",
+      "T013",
+      "T014",
+      "T015",
+      "T016",
+      "T017",
+      "T018",
+      "T019",
+      "T020",
+      "T021",
+      "T022",
+      "T023",
+      "T024",
+      "T025",
+      "T026",
+      "T027",
+      "T028",
+      "T029",
+      "T030",
+      "T031",
+      "T032"
+    ],
+    "parallelization_opportunities": [
+      {
+        "phase": 0,
+        "tasks": [
+          "T001",
+          "T002",
+          "T003",
+          "T004"
+        ],
+        "estimated_days_saved": 1.5,
+        "risk": "medium"
+      },
+      {
+        "phase": 3,
+        "tasks": [
+          "T013",
+          "T014"
+        ],
+        "estimated_days_saved": 1.0,
+        "risk": "medium"
+      },
+      {
+        "phase": 4,
+        "tasks": [
+          "T019",
+          "T020"
+        ],
+        "estimated_days_saved": 1.0,
+        "risk": "medium"
+      },
+      {
+        "phase": 5,
+        "tasks": [
+          "T025",
+          "T026",
+          "T027"
+        ],
+        "estimated_days_saved": 2.0,
+        "risk": "medium"
+      },
+      {
+        "phase": 6,
+        "tasks": [
+          "T033",
+          "T034",
+          "T035"
+        ],
+        "estimated_days_saved": 2.0,
+        "risk": "medium"
+      }
+    ]
+  },
+  "delegation_summary": {
+    "total_tasks": 36,
+    "delegable": 35,
+    "non_delegable_complexity": 1,
+    "non_delegable_context": 0,
+    "non_delegable_both": 0,
+    "delegable_by_phase": {
+      "0": 4,
+      "2": 7,
+      "3": 6,
+      "4": 6,
+      "5": 8,
+      "6": 4
+    },
+    "delegable_by_module": {
+      "research": 3,
+      "ai": 9,
+      "build": 6,
+      "docs": 3,
+      "iso": 4,
+      "firewall": 1,
+      "ids": 6,
+      "plugin": 1,
+      "security": 1,
+      "validation": 1
+    },
+    "delegable_by_priority": {
+      "High": 24,
+      "Medium": 9,
+      "Low": 2
+    }
+  },
+  "stats": {
+    "timestamp": "2026-12-31T01:22:31.615817",
+    "tasks_file": "specs/001-opnsense-ai-guard/tasks.md",
+    "total_tasks": 36,
+    "completed_tasks": 34,
+    "completion_rate": 0.9444444444444444,
+    "complexity_distribution": {
+      "1": 3,
+      "2": 10,
+      "6": 1,
+      "3": 11,
+      "4": 7,
+      "5": 4
+    },
+    "loc_distribution": {
+      "0-100": 20,
+      "100-300": 13,
+      "300-500": 3
+    },
+    "context_distribution": {
+      "0-50k": 36
+    },
+    "complexity_vs_actual_loc": null,
+    "estimate_vs_actual_days": null,
+    "context_vs_actual_tokens": null,
+    "threshold_impact": {
+      "complexity_thresholds": {
+        "1": {
+          "delegable_count": 3,
+          "precision": null,
+          "recall": null,
+          "f1": null,
+          "false_positives": 0,
+          "false_negatives": 0,
+          "avg_context_tokens_delegable": 0.0,
+          "avg_complexity_delegable": 1.0
+        },
+        "2": {
+          "delegable_count": 13,
+          "precision": null,
+          "recall": null,
+          "f1": null,
+          "false_positives": 0,
+          "false_negatives": 0,
+          "avg_context_tokens_delegable": 0.0,
+          "avg_complexity_delegable": 1.7692307692307692
+        },
+        "3": {
+          "delegable_count": 24,
+          "precision": null,
+          "recall": null,
+          "f1": null,
+          "false_positives": 0,
+          "false_negatives": 0,
+          "avg_context_tokens_delegable": 0.0,
+          "avg_complexity_delegable": 2.3333333333333335
+        },
+        "4": {
+          "delegable_count": 31,
+          "precision": null,
+          "recall": null,
+          "f1": null,
+          "false_positives": 0,
+          "false_negatives": 0,
+          "avg_context_tokens_delegable": 0.0,
+          "avg_complexity_delegable": 2.7096774193548385
+        },
+        "5": {
+          "delegable_count": 35,
+          "precision": null,
+          "recall": null,
+          "f1": null,
+          "false_positives": 0,
+          "false_negatives": 0,
+          "avg_context_tokens_delegable": 0.0,
+          "avg_complexity_delegable": 2.9714285714285715
+        },
+        "6": {
+          "delegable_count": 36,
+          "precision": null,
+          "recall": null,
+          "f1": null,
+          "false_positives": 0,
+          "false_negatives": 0,
+          "avg_context_tokens_delegable": 0.0,
+          "avg_complexity_delegable": 3.0555555555555554
+        },
+        "7": {
+          "delegable_count": 36,
+          "precision": null,
+          "recall": null,
+          "f1": null,
+          "false_positives": 0,
+          "false_negatives": 0,
+          "avg_context_tokens_delegable": 0.0,
+          "avg_complexity_delegable": 3.0555555555555554
+        },
+        "8": {
+          "delegable_count": 36,
+          "precision": null,
+          "recall": null,
+          "f1": null,
+          "false_positives": 0,
+          "false_negatives": 0,
+          "avg_context_tokens_delegable": 0.0,
+          "avg_complexity_delegable": 3.0555555555555554
+        },
+        "9": {
+          "delegable_count": 36,
+          "precision": null,
+          "recall": null,
+          "f1": null,
+          "false_positives": 0,
+          "false_negatives": 0,
+          "avg_context_tokens_delegable": 0.0,
+          "avg_complexity_delegable": 3.0555555555555554
+        },
+        "10": {
+          "delegable_count": 36,
+          "precision": null,
+          "recall": null,
+          "f1": null,
+          "false_positives": 0,
+          "false_negatives": 0,
+          "avg_context_tokens_delegable": 0.0,
+          "avg_complexity_delegable": 3.0555555555555554
+        }
+      },
+      "context_thresholds": {
+        "25000": {
+          "delegable_count": 35,
+          "precision": null,
+          "recall": null,
+          "f1": null,
+          "false_positives": 0,
+          "false_negatives": 0,
+          "avg_context_tokens_delegable": 0.0,
+          "avg_complexity_delegable": 2.9714285714285715
+        },
+        "50000": {
+          "delegable_count": 35,
+          "precision": null,
+          "recall": null,
+          "f1": null,
+          "false_positives": 0,
+          "false_negatives": 0,
+          "avg_context_tokens_delegable": 0.0,
+          "avg_complexity_delegable": 2.9714285714285715
+        },
+        "75000": {
+          "delegable_count": 35,
+          "precision": null,
+          "recall": null,
+          "f1": null,
+          "false_positives": 0,
+          "false_negatives": 0,
+          "avg_context_tokens_delegable": 0.0,
+          "avg_complexity_delegable": 2.9714285714285715
+        },
+        "100000": {
+          "delegable_count": 35,
+          "precision": null,
+          "recall": null,
+          "f1": null,
+          "false_positives": 0,
+          "false_negatives": 0,
+          "avg_context_tokens_delegable": 0.0,
+          "avg_complexity_delegable": 2.9714285714285715
+        },
+        "150000": {
+          "delegable_count": 35,
+          "precision": null,
+          "recall": null,
+          "f1": null,
+          "false_positives": 0,
+          "false_negatives": 0,
+          "avg_context_tokens_delegable": 0.0,
+          "avg_complexity_delegable": 2.9714285714285715
+        },
+        "200000": {
+          "delegable_count": 35,
+          "precision": null,
+          "recall": null,
+          "f1": null,
+          "false_positives": 0,
+          "false_negatives": 0,
+          "avg_context_tokens_delegable": 0.0,
+          "avg_complexity_delegable": 2.9714285714285715
+        },
+        "300000": {
+          "delegable_count": 35,
+          "precision": null,
+          "recall": null,
+          "f1": null,
+          "false_positives": 0,
+          "false_negatives": 0,
+          "avg_context_tokens_delegable": 0.0,
+          "avg_complexity_delegable": 2.9714285714285715
+        }
+      },
+      "combined_thresholds": {
+        "3,50000": {
+          "delegable_count": 24,
+          "precision": null,
+          "recall": null,
+          "f1": null,
+          "false_positives": 0,
+          "false_negatives": 0,
+          "avg_context_tokens_delegable": 0.0,
+          "avg_complexity_delegable": 2.3333333333333335
+        },
+        "3,80000": {
+          "delegable_count": 24,
+          "precision": null,
+          "recall": null,
+          "f1": null,
+          "false_positives": 0,
+          "false_negatives": 0,
+          "avg_context_tokens_delegable": 0.0,
+          "avg_complexity_delegable": 2.3333333333333335
+        },
+        "3,100000": {
+          "delegable_count": 24,
+          "precision": null,
+          "recall": null,
+          "f1": null,
+          "false_positives": 0,
+          "false_negatives": 0,
+          "avg_context_tokens_delegable": 0.0,
+          "avg_complexity_delegable": 2.3333333333333335
+        },
+        "3,150000": {
+          "delegable_count": 24,
+          "precision": null,
+          "recall": null,
+          "f1": null,
+          "false_positives": 0,
+          "false_negatives": 0,
+          "avg_context_tokens_delegable": 0.0,
+          "avg_complexity_delegable": 2.3333333333333335
+        },
+        "4,50000": {
+          "delegable_count": 31,
+          "precision": null,
+          "recall": null,
+          "f1": null,
+          "false_positives": 0,
+          "false_negatives": 0,
+          "avg_context_tokens_delegable": 0.0,
+          "avg_complexity_delegable": 2.7096774193548385
+        },
+        "4,80000": {
+          "delegable_count": 31,
+          "precision": null,
+          "recall": null,
+          "f1": null,
+          "false_positives": 0,
+          "false_negatives": 0,
+          "avg_context_tokens_delegable": 0.0,
+          "avg_complexity_delegable": 2.7096774193548385
+        },
+        "4,100000": {
+          "delegable_count": 31,
+          "precision": null,
+          "recall": null,
+          "f1": null,
+          "false_positives": 0,
+          "false_negatives": 0,
+          "avg_context_tokens_delegable": 0.0,
+          "avg_complexity_delegable": 2.7096774193548385
+        },
+        "4,150000": {
+          "delegable_count": 31,
+          "precision": null,
+          "recall": null,
+          "f1": null,
+          "false_positives": 0,
+          "false_negatives": 0,
+          "avg_context_tokens_delegable": 0.0,
+          "avg_complexity_delegable": 2.7096774193548385
+        },
+        "5,50000": {
+          "delegable_count": 35,
+          "precision": null,
+          "recall": null,
+          "f1": null,
+          "false_positives": 0,
+          "false_negatives": 0,
+          "avg_context_tokens_delegable": 0.0,
+          "avg_complexity_delegable": 2.9714285714285715
+        },
+        "5,80000": {
+          "delegable_count": 35,
+          "precision": null,
+          "recall": null,
+          "f1": null,
+          "false_positives": 0,
+          "false_negatives": 0,
+          "avg_context_tokens_delegable": 0.0,
+          "avg_complexity_delegable": 2.9714285714285715
+        },
+        "5,100000": {
+          "delegable_count": 35,
+          "precision": null,
+          "recall": null,
+          "f1": null,
+          "false_positives": 0,
+          "false_negatives": 0,
+          "avg_context_tokens_delegable": 0.0,
+          "avg_complexity_delegable": 2.9714285714285715
+        },
+        "5,150000": {
+          "delegable_count": 35,
+          "precision": null,
+          "recall": null,
+          "f1": null,
+          "false_positives": 0,
+          "false_negatives": 0,
+          "avg_context_tokens_delegable": 0.0,
+          "avg_complexity_delegable": 2.9714285714285715
+        },
+        "6,50000": {
+          "delegable_count": 36,
+          "precision": null,
+          "recall": null,
+          "f1": null,
+          "false_positives": 0,
+          "false_negatives": 0,
+          "avg_context_tokens_delegable": 0.0,
+          "avg_complexity_delegable": 3.0555555555555554
+        },
+        "6,80000": {
+          "delegable_count": 36,
+          "precision": null,
+          "recall": null,
+          "f1": null,
+          "false_positives": 0,
+          "false_negatives": 0,
+          "avg_context_tokens_delegable": 0.0,
+          "avg_complexity_delegable": 3.0555555555555554
+        },
+        "6,100000": {
+          "delegable_count": 36,
+          "precision": null,
+          "recall": null,
+          "f1": null,
+          "false_positives": 0,
+          "false_negatives": 0,
+          "avg_context_tokens_delegable": 0.0,
+          "avg_complexity_delegable": 3.0555555555555554
+        },
+        "6,150000": {
+          "delegable_count": 36,
+          "precision": null,
+          "recall": null,
+          "f1": null,
+          "false_positives": 0,
+          "false_negatives": 0,
+          "avg_context_tokens_delegable": 0.0,
+          "avg_complexity_delegable": 3.0555555555555554
+        },
+        "7,50000": {
+          "delegable_count": 36,
+          "precision": null,
+          "recall": null,
+          "f1": null,
+          "false_positives": 0,
+          "false_negatives": 0,
+          "avg_context_tokens_delegable": 0.0,
+          "avg_complexity_delegable": 3.0555555555555554
+        },
+        "7,80000": {
+          "delegable_count": 36,
+          "precision": null,
+          "recall": null,
+          "f1": null,
+          "false_positives": 0,
+          "false_negatives": 0,
+          "avg_context_tokens_delegable": 0.0,
+          "avg_complexity_delegable": 3.0555555555555554
+        },
+        "7,100000": {
+          "delegable_count": 36,
+          "precision": null,
+          "recall": null,
+          "f1": null,
+          "false_positives": 0,
+          "false_negatives": 0,
+          "avg_context_tokens_delegable": 0.0,
+          "avg_complexity_delegable": 3.0555555555555554
+        },
+        "7,150000": {
+          "delegable_count": 36,
+          "precision": null,
+          "recall": null,
+          "f1": null,
+          "false_positives": 0,
+          "false_negatives": 0,
+          "avg_context_tokens_delegable": 0.0,
+          "avg_complexity_delegable": 3.0555555555555554
+        }
+      }
+    }
+  }
+}

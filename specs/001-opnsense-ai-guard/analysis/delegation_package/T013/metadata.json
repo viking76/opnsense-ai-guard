@@ -1,0 +1,23 @@
+{
+  "task_id": "T013",
+  "phase": 3,
+  "module": "iso",
+  "priority": "High",
+  "estimate_days": 1.0,
+  "complexity": 5,
+  "est_loc": 78,
+  "context_tokens": 671,
+  "delegable": true,
+  "dependencies": [
+    "T010",
+    "T011",
+    "T012"
+  ],
+  "acceptance_criteria": [],
+  "upstream_context_files": [],
+  "downstream_impact": [
+    "T015",
+    "T016",
+    "T017"
+  ]
+}
