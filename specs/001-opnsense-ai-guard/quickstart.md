@@ -33,6 +33,8 @@
 - Execute Suricata detection and IPS tests in `tests/ids/`.
 - Execute local-only and no-automatic-blocking tests in `tests/ai/`.
 - Confirm that disabling the AI service does not affect the firewall or Suricata.
+- Run `PYTHONPATH=ai python3 -m ai_guard.benchmark --count 1000 --eve /tmp/ai-guard-benchmark-eve.json --db /tmp/ai-guard-benchmark.sqlite` for the resource benchmark.
+- Run `python3 tests/acceptance.py` for the local acceptance checks.
 
 ## AI service
 

@@ -98,7 +98,7 @@ tests/                   # Suites de tests par domaine
 
 - Foundation T006 à T012 terminée.
 - User Stories 1 à 3 implémentées (T013 à T033 et T035), avec tests d’appliance prêts.
-- Seuls T034 et T036 restent bloqués : mesure sur appliance et validation finale nécessitent un hôte FreeBSD/OPNsense.
+- Le benchmark de ressources et le runner d’acceptation sont implémentés ; seuls T034 et T036 restent bloqués par l’exécution sur un hôte FreeBSD/OPNsense.
 
 ## Complexity Tracking
 
