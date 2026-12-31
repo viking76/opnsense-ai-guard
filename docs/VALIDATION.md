@@ -2,10 +2,18 @@
 
 ## Local checks
 
-- Rust: 15 tests passed with `cargo test --manifest-path build/Cargo.toml`.
-- Python AI and IDS client: 10 tests passed with `python3 -m unittest discover -s tests/ai -v`.
+- Rust: 25 tests passed with `cargo test --manifest-path build/Cargo.toml`.
+- Python AI, IDS client, benchmark and plugin static tests: 29 tests passed with `python3 -m unittest discover -s tests/ai -v`.
 - Appliance tests in `tests/ids` and `tests/iso`: 4 tests skipped outside FreeBSD.
 - `python3 tests/acceptance.py`: all local checks passed.
+
+## Extended test campaign
+
+- Manifest edge cases: duplicate keys, invalid/zero timestamps, unsupported image target, empty values and malformed lines.
+- CLI diagnostics for unknown commands, missing options and unreadable manifests.
+- AI idempotency, rare-port anomalies, incident windows, validation filters and malformed ingestion.
+- IDS client URL normalization, timeout forwarding, alert-log retrieval and invalid JSON handling.
+- Benchmark JSON output and OPNsense plugin XML/controller structure.
 
 ## Resource benchmark
 

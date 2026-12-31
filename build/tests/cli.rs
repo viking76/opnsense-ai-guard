@@ -128,3 +128,47 @@ fn build_reports_freebsd_requirement() {
     assert!(stderr.contains("OPNSENSE_TOOLS_DIR"), "{}", stderr);
     assert!(stderr.contains("OPNSENSE_PLUGINS_DIR"), "{}", stderr);
 }
+
+#[test]
+fn verify_missing_file_reports_path() {
+    let path = PathBuf::from("/definitely/missing/oag-manifest.env");
+    let output = Command::new(binary())
+        .args(["verify", "--manifest"])
+        .arg(&path)
+        .output()
+        .expect("run verify");
+    assert!(!output.status.success());
+    let stderr = String::from_utf8_lossy(&output.stderr);
+    assert!(stderr.contains("cannot read"), "{}", stderr);
+    assert!(
+        stderr.contains(path.to_str().expect("manifest path")),
+        "{}",
+        stderr
+    );
+}
+
+#[test]
+fn unknown_command_fails_with_diagnostic() {
+    let output = Command::new(binary())
+        .arg("frobnicate")
+        .output()
+        .expect("run unknown command");
+    assert!(!output.status.success());
+    let stderr = String::from_utf8_lossy(&output.stderr);
+    assert!(
+        stderr.contains("unknown command `frobnicate`"),
+        "{}",
+        stderr
+    );
+}
+
+#[test]
+fn missing_manifest_value_fails_with_diagnostic() {
+    let output = Command::new(binary())
+        .args(["verify", "--manifest"])
+        .output()
+        .expect("run verify with missing value");
+    assert!(!output.status.success());
+    let stderr = String::from_utf8_lossy(&output.stderr);
+    assert!(stderr.contains("--manifest requires a path"), "{}", stderr);
+}

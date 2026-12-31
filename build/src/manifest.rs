@@ -218,4 +218,53 @@ mod tests {
         );
         assert!(Manifest::parse(&content).is_ok());
     }
+
+    #[test]
+    fn rejects_duplicate_key() {
+        let content = format!("{}\nopnsense_version = 26.7.11\n", VALID);
+        let error = Manifest::parse(&content).expect_err("duplicate key must fail");
+        assert!(error.contains("duplicate key"), "{}", error);
+    }
+
+    #[test]
+    fn rejects_invalid_timestamp() {
+        let content = VALID.replace("timestamp = 1783942495", "timestamp = not-a-number");
+        let error = Manifest::parse(&content).expect_err("invalid timestamp must fail");
+        assert!(error.contains("invalid `timestamp`"), "{}", error);
+    }
+
+    #[test]
+    fn rejects_zero_timestamp() {
+        let content = VALID.replace("timestamp = 1783942495", "timestamp = 0");
+        let error = Manifest::parse(&content).expect_err("zero timestamp must fail");
+        assert!(error.contains("greater than zero"), "{}", error);
+    }
+
+    #[test]
+    fn rejects_unsupported_image_target() {
+        let content = VALID.replace("image_target = dvd", "image_target = usb");
+        let error = Manifest::parse(&content).expect_err("unsupported image target must fail");
+        assert!(error.contains("unsupported `image_target`"), "{}", error);
+    }
+
+    #[test]
+    fn rejects_empty_required_value() {
+        let content = VALID.replace("python = 3.13", "python =");
+        let error = Manifest::parse(&content).expect_err("empty value must fail");
+        assert!(error.contains("must not be empty"), "{}", error);
+    }
+
+    #[test]
+    fn rejects_line_without_equals() {
+        let content = format!("{}\nthis is invalid\n", VALID);
+        let error = Manifest::parse(&content).expect_err("invalid line must fail");
+        assert!(error.contains("expected `key = value`"), "{}", error);
+    }
+
+    #[test]
+    fn rejects_empty_key() {
+        let content = format!("{}\n = value\n", VALID);
+        let error = Manifest::parse(&content).expect_err("empty key must fail");
+        assert!(error.contains("empty key"), "{}", error);
+    }
 }

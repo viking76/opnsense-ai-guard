@@ -61,5 +61,51 @@ class IdsClientTests(unittest.TestCase):
         self.assertIn("fileid=file+1", request.full_url)
 
 
+    def test_base_url_trailing_slash_is_normalized(self):
+        with patch(
+            "urllib.request.urlopen",
+            return_value=FakeResponse({"status": "ok"}),
+        ) as mocked:
+            client = IdsClient("https://firewall.example/")
+            client.status()
+        request = mocked.call_args[0][0]
+        self.assertEqual(request.full_url, "https://firewall.example/api/ids/service/status")
+
+    def test_timeout_is_forwarded(self):
+        with patch(
+            "urllib.request.urlopen",
+            return_value=FakeResponse({"status": "ok"}),
+        ) as mocked:
+            client = IdsClient("https://firewall.example", timeout=12)
+            client.status()
+        self.assertEqual(mocked.call_args.kwargs["timeout"], 12)
+
+    def test_get_alert_logs_uses_get(self):
+        with patch(
+            "urllib.request.urlopen",
+            return_value=FakeResponse({"rows": []}),
+        ) as mocked:
+            client = IdsClient("https://firewall.example")
+            client.get_alert_logs()
+        request = mocked.call_args[0][0]
+        self.assertEqual(request.method, "GET")
+        self.assertTrue(request.full_url.endswith("/api/ids/service/get_alert_logs"))
+
+    def test_invalid_json_raises_decode_error(self):
+        class RawResponse:
+            def __enter__(self):
+                return self
+
+            def __exit__(self, *args):
+                return False
+
+            def read(self):
+                return b"not-json"
+
+        with patch("urllib.request.urlopen", return_value=RawResponse()):
+            with self.assertRaises(json.JSONDecodeError):
+                IdsClient("https://firewall.example").status()
+
+
 if __name__ == "__main__":
     unittest.main()
