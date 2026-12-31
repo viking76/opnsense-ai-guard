@@ -27,7 +27,7 @@ description: "Task list for OPNsense AI Guard V1"
 
 ## Phase 1: Design
 
-- [ ] T005 Produire `data-model.md`, `quickstart.md` et `contracts/` si nécessaires, après T001 à T004.
+- [x] T005 Produire `architecture.md`, `data-model.md`, `quickstart.md` et `contracts/`, après T001 à T004.
 
 ## Phase 2: Foundational — Master de build
 

@@ -1,6 +1,6 @@
 # Plan d’implémentation : OPNsense AI Guard V1
 
-**Branche**: `vibe/socle-base-51756e` | **Date**: 2026-12-30 | **Spec**: [SPEC.md](../../docs/SPEC.md)
+**Branche**: `vibe/socle-base-51756e` | **Date**: 2026-12-31 | **Spec**: [SPEC.md](../../docs/SPEC.md)
 
 Méthodologie : Spec Kit, phase Plan. Les artefacts de recherche, de design et de tâches seront produits ensuite.
 
@@ -10,11 +10,11 @@ Concevoir une ISO OPNsense/FreeBSD x86_64 combinant pare-feu, Suricata IDS/IPS e
 
 ## Technical Context
 
-**Language/Version**: Rust pour le master de build et les nouveaux utilitaires, version à figer ; OPNsense/FreeBSD, version à figer.
+**Language/Version**: Rust 1.98.1 pour le master de build ; Python 3.13 pour le service IA ; OPNsense 26.7.11 avec FreeBSD 15.1 RELEASE-p8.
 
-**Primary Dependencies**: OPNsense, Suricata, Rust et algorithms d’IA locale légère.
+**Primary Dependencies**: OPNsense, Suricata 8.0.8, Rust, Python 3.13 et SQLite.
 
-**Storage**: journaux Suricata et pare-feu stockés localement ; base de données ou format de stockage à confirmer pendant la recherche.
+**Storage**: SQLite local `/var/db/opnsense-ai-guard.sqlite` pour les données dérivées ; journaux bruts conservés localement.
 
 **Testing**: tests en VM/laboratoire puis sur appliance physique, avec vérifications de build reproductible.
 
@@ -22,7 +22,7 @@ Concevoir une ISO OPNsense/FreeBSD x86_64 combinant pare-feu, Suricata IDS/IPS e
 
 **Project Type**: ISO d’appliance firewall/IDS/IPS avec interface de build dédiée.
 
-**Performance Goals**: IA locale légère compatible avec la configuration de référence ; seuils précis à définir pendant la recherche.
+**Performance Goals**: IA locale légère avec une cible de 256 Mo de RAM maximum pour le module IA.
 
 **Constraints**: IA 100 % locale, validation humaine, absence de blocage automatisé par l’IA, build reproductible et fonctionnement dégradé sécurisé.
 
@@ -45,20 +45,21 @@ Aucune constitution Spec Kit n’est encore formalisée. Les gates suivants sont
 
 ```text
 specs/001-opnsense-ai-guard/
-├── plan.md              # Plan Spec Kit, document actuel
+├── plan.md              # Plan Spec Kit
 ├── research.md          # Phase 0, document produit
-├── data-model.md        # Phase 1 si nécessaire
-├── quickstart.md        # Phase 1
-├── contracts/           # Phase 1 si nécessaire
-└── tasks.md             # Phase 2, produit par /speckit-tasks
+├── architecture.md      # Phase 1, architecture globale
+├── data-model.md        # Phase 1, document produit
+├── quickstart.md        # Phase 1, document produit
+├── contracts/           # Phase 1, contrats OPNsense/IA/build
+└── tasks.md             # Tasks Spec Kit
 ```
 
 ### Source Code (repository root, proposition)
 
 ```text
-build/
-├── src/                 # Master de build en Rust
-└── scripts/             # Scripts de build encapsulés
+build/                  # Master de build en Rust
+ai/                     # Service IA local en Python 3.13
+plugins/os-ai-guard/    # Plugin OPNsense UI et API
 tests/
 ├── build/
 ├── ids/
@@ -66,11 +67,11 @@ tests/
 └── iso/
 ```
 
-**Structure Decision**: proposer un master de build Rust unique et des tests séparés par domaine. L’emplacement exact de l’intégration OPNsense/Suricata sera confirmé pendant la Phase 0.
+**Structure Decision**: master de build Rust unique, service IA Python 3.13 et plugin `os-ai-guard`. L’intégration Suricata native est confirmée dans `research.md`.
 
 ## Phases
 
-### Phase 0 — Research
+### Phase 0 — Research (terminée)
 
 - Confirmer la version d’OPNsense et le système de la machine de build.
 - Choisir entre plugin Suricata compatible et port personnalisé.
@@ -78,16 +79,16 @@ tests/
 - Confirmer le matériel de référence et la stratégie de mise à jour.
 - Produire `research.md`.
 
-### Phase 1 — Design
+### Phase 1 — Design (terminée)
 
-- Définir l’architecture globale et le modèle des alertes, anomalies et incidents.
-- Définir les contracts d’intégration avec OPNsense.
-- Définir le manifeste de build et la stratégie de tests.
-- Produire `data-model.md`, `quickstart.md` et `contracts/` si nécessaires.
+- Architecture globale produite dans `architecture.md`.
+- Modèle des alertes, anomalies, incidents et validations produit dans `data-model.md`.
+- Contrats OPNsense IDS, module IA et manifeste de build produits dans `contracts/`.
+- Quickstart de design produit dans `quickstart.md`.
 
 ### Phase 2 — Tasks
 
-- Générer `tasks.md` avec `/speckit-tasks`.
+- `tasks.md` est créé à partir de la spec et du plan.
 - Utiliser ensuite `speckit-analyzer` pour le scoring, le graphe de dépendances et l’évaluation des tâches délégables.
 
 ### Phase 3 — Implementation
