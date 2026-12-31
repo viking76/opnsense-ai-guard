@@ -23,6 +23,8 @@ The `os-ai-guard` plugin exposes status, anomalies, incidents and administrator 
 python3 -m unittest discover -s tests/ai -v
 ```
 
-## Degraded mode
+## Diagnostics and degraded mode
+
+CLI failures return structured JSON with `status`, `command`, `error`, `error_type` and `traceback`. Plugin errors also include the return code and command.
 
 If the database or AI service is unavailable, the plugin reports `unavailable`. The OPNsense firewall and native Suricata IDS/IPS continue to operate.

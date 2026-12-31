@@ -139,5 +139,17 @@ class AIGuardTests(unittest.TestCase):
         self.assertGreaterEqual(len(json.loads(output)), 1)
 
 
+    def test_cli_error_returns_structured_diagnostic(self):
+        result, output = self.run_cli(
+            ["process", "--eve", str(self.root / "missing.json"), "--db", str(self.db)]
+        )
+        self.assertEqual(result, 1)
+        payload = json.loads(output)
+        self.assertEqual(payload["status"], "error")
+        self.assertEqual(payload["command"], "process")
+        self.assertIn("error_type", payload)
+        self.assertIn("traceback", payload)
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -91,3 +91,38 @@ fn build_dry_run_is_reproducible() {
     assert!(second.status.success());
     assert_eq!(first.stdout, second.stdout);
 }
+
+#[test]
+fn verify_error_includes_manifest_path() {
+    let path = temp_manifest("opnsense_version = 26.7.11\n");
+    let output = Command::new(binary())
+        .args(["verify", "--manifest"])
+        .arg(&path)
+        .output()
+        .expect("run verify");
+    assert!(!output.status.success());
+    let stderr = String::from_utf8_lossy(&output.stderr);
+    assert!(stderr.contains("invalid manifest"), "{}", stderr);
+    assert!(
+        stderr.contains(path.to_str().expect("manifest path")),
+        "{}",
+        stderr
+    );
+    assert!(stderr.contains("missing required key"), "{}", stderr);
+}
+
+#[test]
+fn build_reports_freebsd_requirement() {
+    if std::env::consts::OS == "freebsd" {
+        return;
+    }
+    let output = Command::new(binary())
+        .current_dir(package_dir())
+        .args(["build", "--manifest", "manifest.env"])
+        .output()
+        .expect("run build");
+    assert!(!output.status.success());
+    let stderr = String::from_utf8_lossy(&output.stderr);
+    assert!(stderr.contains("FreeBSD 15.1"), "{}", stderr);
+    assert!(stderr.contains("OPNSENSE_TOOLS_DIR"), "{}", stderr);
+}

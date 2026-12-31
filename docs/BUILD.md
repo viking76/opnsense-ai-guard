@@ -48,3 +48,4 @@ Les scripts shell ou Perl existants d’OPNsense ou de FreeBSD peuvent être ré
 - Un test vérifie que `build --dry-run` est reproductible.
 - `build` sans `--dry-run` nécessite un hôte FreeBSD et la variable `OPNSENSE_TOOLS_DIR`.
 - Les tests s’exécutent avec `cargo test --manifest-path build/Cargo.toml`.
+- Les erreurs de build incluent le manifeste, le code de sortie, stdout et stderr.

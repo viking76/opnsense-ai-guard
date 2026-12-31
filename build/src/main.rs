@@ -38,7 +38,8 @@ fn run() -> Result<(), String> {
     let (manifest_path, dry_run) = parse_options(&args[1..])?;
     let content = fs::read_to_string(&manifest_path)
         .map_err(|error| format!("cannot read {}: {}", manifest_path.display(), error))?;
-    let manifest = Manifest::parse(&content)?;
+    let manifest = Manifest::parse(&content)
+        .map_err(|error| format!("invalid manifest {}: {}", manifest_path.display(), error))?;
 
     match command {
         "verify" => {
@@ -87,8 +88,9 @@ fn build(manifest: &Manifest, dry_run: bool) -> Result<(), String> {
 
     if env::consts::OS != "freebsd" {
         return Err(format!(
-            "build requires a FreeBSD host; current OS is {}",
-            env::consts::OS
+            "build requires a FreeBSD 15.1 RELEASE amd64 host; current OS is {}. OPNSENSE_TOOLS_DIR={}",
+            env::consts::OS,
+            tools_dir
         ));
     }
 
@@ -145,14 +147,21 @@ fn clean(dry_run: bool) -> Result<(), String> {
 
 fn run_command(program: &str, args: &[String]) -> Result<(), String> {
     println!("+ {} {}", program, args.join(" "));
-    let status = Command::new(program)
+    let output = Command::new(program)
         .args(args)
-        .status()
+        .output()
         .map_err(|error| format!("failed to start {}: {}", program, error))?;
-    if status.success() {
+    if output.status.success() {
         Ok(())
     } else {
-        Err(format!("command failed: {} {}", program, args.join(" ")))
+        Err(format!(
+            "command failed: {} {}\nexit code: {}\nstdout:\n{}\nstderr:\n{}",
+            program,
+            args.join(" "),
+            output.status.code().unwrap_or(-1),
+            String::from_utf8_lossy(&output.stdout),
+            String::from_utf8_lossy(&output.stderr)
+        ))
     }
 }
 
@@ -163,13 +172,19 @@ fn run_script(script: &str, envs: &[(&str, String)]) -> Result<(), String> {
     for (key, value) in envs {
         command.env(key, value);
     }
-    let status = command
-        .status()
+    let output = command
+        .output()
         .map_err(|error| format!("failed to start sh {}: {}", script, error))?;
-    if status.success() {
+    if output.status.success() {
         Ok(())
     } else {
-        Err(format!("script failed: sh {}", script))
+        Err(format!(
+            "script failed: sh {}\nexit code: {}\nstdout:\n{}\nstderr:\n{}",
+            script,
+            output.status.code().unwrap_or(-1),
+            String::from_utf8_lossy(&output.stdout),
+            String::from_utf8_lossy(&output.stderr)
+        ))
     }
 }
 
@@ -177,4 +192,38 @@ fn print_help() {
     println!(
         "oag-build 0.1.0\n\nUsage:\n  oag-build <command> [--manifest <path>] [--dry-run]\n\nCommands:\n  verify  Validate the build manifest\n  build   Build the custom DVD UEFI ISO\n  test    Run build and artifact tests\n  clean   Remove generated build artifacts"
     );
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn command_failure_includes_exit_code_stdout_and_stderr() {
+        let error = run_command(
+            "sh",
+            &[
+                "-c".to_string(),
+                "echo diagnostic-out; echo diagnostic-err >&2; exit 3".to_string(),
+            ],
+        )
+        .expect_err("command must fail");
+        assert!(error.contains("exit code: 3"), "{}", error);
+        assert!(error.contains("diagnostic-out"), "{}", error);
+        assert!(error.contains("diagnostic-err"), "{}", error);
+    }
+
+    #[test]
+    fn script_failure_includes_exit_code_and_stderr() {
+        let directory =
+            env::temp_dir().join(format!("oag-build-diagnostics-{}", std::process::id()));
+        fs::create_dir_all(&directory).expect("create temp directory");
+        let script = directory.join("fail.sh");
+        fs::write(&script, "echo diagnostic-script >&2\nexit 7\n").expect("write script");
+        let error =
+            run_script(script.to_str().expect("script path"), &[]).expect_err("script must fail");
+        assert!(error.contains("exit code: 7"), "{}", error);
+        assert!(error.contains("diagnostic-script"), "{}", error);
+        let _ = fs::remove_dir_all(directory);
+    }
 }

@@ -56,7 +56,16 @@ class AnalysisController extends ApiControllerBase
         $text = implode("\n", $output);
         $decoded = json_decode($text, true);
         if (!is_array($decoded)) {
-            return ['status' => 'unavailable', 'error' => $text];
+            return [
+                'status' => 'unavailable',
+                'error' => $text,
+                'return_code' => $returnCode,
+                'command' => $command,
+            ];
+        }
+        if (isset($decoded['status'])) {
+            $decoded['return_code'] = $returnCode;
+            $decoded['command'] = $command;
         }
         return $decoded;
     }

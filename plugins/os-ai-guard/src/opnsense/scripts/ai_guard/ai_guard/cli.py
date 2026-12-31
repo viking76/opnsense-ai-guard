@@ -1,5 +1,6 @@
 import argparse
 import json
+import traceback
 import uuid
 from datetime import datetime, timezone
 from pathlib import Path
@@ -153,4 +154,18 @@ def main(argv=None):
     validate.set_defaults(func=_validate)
 
     args = parser.parse_args(argv)
-    return args.func(args)
+    try:
+        return args.func(args)
+    except Exception as error:
+        print(
+            json.dumps(
+                {
+                    "status": "error",
+                    "command": args.command,
+                    "error": str(error),
+                    "error_type": type(error).__name__,
+                    "traceback": traceback.format_exc(),
+                }
+            )
+        )
+        return 1
