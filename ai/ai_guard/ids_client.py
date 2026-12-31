@@ -1,6 +1,23 @@
 import json
+import urllib.error
 import urllib.parse
 import urllib.request
+
+
+class IdsClientError(RuntimeError):
+    def __init__(self, method, url, reason, status=None, body=None):
+        self.method = method
+        self.url = url
+        self.status = status
+        self.reason = reason
+        self.body = body
+        message = f'{method} {url} failed'
+        if status is not None:
+            message += f' with HTTP {status}'
+        message += f': {reason}'
+        if body:
+            message += f' (body: {body[:200]})'
+        super().__init__(message)
 
 
 class IdsClient:
@@ -20,8 +37,30 @@ class IdsClient:
             headers=headers,
             method=method,
         )
-        with urllib.request.urlopen(request, timeout=self.timeout) as response:
-            return json.loads(response.read().decode('utf-8'))
+        try:
+            with urllib.request.urlopen(request, timeout=self.timeout) as response:
+                raw = response.read()
+        except urllib.error.HTTPError as error:
+            response_body = error.read().decode('utf-8', errors='replace')
+            raise IdsClientError(
+                method,
+                request.full_url,
+                f'HTTP {error.code}: {error.reason}',
+                status=error.code,
+                body=response_body,
+            ) from error
+        except (urllib.error.URLError, TimeoutError, OSError) as error:
+            raise IdsClientError(method, request.full_url, str(error)) from error
+
+        try:
+            return json.loads(raw.decode('utf-8'))
+        except (UnicodeDecodeError, json.JSONDecodeError) as error:
+            raise IdsClientError(
+                method,
+                request.full_url,
+                f'invalid JSON response: {error}',
+                body=raw[:200].decode('utf-8', errors='replace'),
+            ) from error
 
     def query_alerts(self, filters=None):
         return self._request('POST', '/api/ids/service/query_alerts', filters or {})

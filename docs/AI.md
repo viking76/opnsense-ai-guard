@@ -13,6 +13,8 @@ PYTHONPATH=ai python3 -m ai_guard list-incidents --db /tmp/ai-guard.sqlite
 
 The service uses only local Suricata EVE JSON and firewall logs. It makes no external network calls and exposes no traffic blocking action.
 
+Analysis includes z-score and EWMA spike detection, rare-port and rare-destination anomalies, and incident summaries with the top signature.
+
 ## OPNsense plugin
 
 The `os-ai-guard` plugin exposes status, anomalies, incidents and administrator validation through OPNsense MVC controllers. Settings are available under **Services → AI Guard → General**.

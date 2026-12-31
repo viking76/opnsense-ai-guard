@@ -120,6 +120,8 @@ def _status(args):
 
 
 def _list_anomalies(args):
+    if args.limit < 1:
+        raise ValueError("limit must be greater than zero")
     if not Path(args.db).exists():
         print("[]")
         return 0
@@ -129,6 +131,8 @@ def _list_anomalies(args):
 
 
 def _list_incidents(args):
+    if args.limit < 1:
+        raise ValueError("limit must be greater than zero")
     if not Path(args.db).exists():
         print("[]")
         return 0
@@ -139,6 +143,16 @@ def _list_incidents(args):
 
 def _validate(args):
     connection = storage.connect(args.db)
+    if args.entity_type == "anomaly":
+        entity = connection.execute(
+            "SELECT 1 FROM anomalies WHERE id = ?", (args.entity_id,)
+        ).fetchone()
+    else:
+        entity = connection.execute(
+            "SELECT 1 FROM incidents WHERE id = ?", (args.entity_id,)
+        ).fetchone()
+    if entity is None:
+        raise ValueError(f"{args.entity_type} '{args.entity_id}' not found")
     validation = {
         "id": f"VAL-{uuid.uuid4().hex[:12].upper()}",
         "entity_type": args.entity_type,

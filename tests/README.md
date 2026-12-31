@@ -18,7 +18,8 @@ python3 tests/acceptance.py
 ```
 
 Current local coverage includes manifest edge cases and CLI diagnostics, AI idempotency,
-incident windows, validation filters, ingestion of malformed input, IDS client behavior,
-benchmark output and OPNsense plugin XML/controller structure.
+EWMA and rare-destination analysis, incident windows, validation filters and unknown entities,
+ingestion of malformed input, IDS client HTTP diagnostics, benchmark output and OPNsense
+plugin XML/controller structure, including payload and exec guards.
 
 Appliance tests in `ids/` and `iso/` skip outside FreeBSD.

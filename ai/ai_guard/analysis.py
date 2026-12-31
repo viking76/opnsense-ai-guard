@@ -18,6 +18,53 @@ def _timestamp(value):
         return datetime.min.replace(tzinfo=timezone.utc)
 
 
+def _ewma_anomalies(alerts):
+    buckets = defaultdict(Counter)
+    first_alerts = {}
+    for alert in alerts:
+        src_ip = alert["src_ip"]
+        if not src_ip:
+            continue
+        try:
+            timestamp = datetime.fromisoformat(alert["timestamp"].replace("Z", "+00:00"))
+        except (AttributeError, ValueError):
+            continue
+        if timestamp.tzinfo is None:
+            timestamp = timestamp.replace(tzinfo=timezone.utc)
+        minute = int(timestamp.timestamp() // 60)
+        buckets[src_ip][minute] += 1
+        first_alerts.setdefault((src_ip, minute), alert)
+
+    anomalies = []
+    alpha = 0.3
+    for src_ip, counter in buckets.items():
+        first_minute = min(counter)
+        last_minute = max(counter)
+        if last_minute - first_minute > 10080:
+            continue
+        ewma = None
+        for minute in range(first_minute, last_minute + 1):
+            count = counter.get(minute, 0)
+            if ewma is not None and count >= 3 and ewma > 0 and count >= ewma * 2:
+                alert = first_alerts[(src_ip, minute)]
+                anomalies.append(
+                    {
+                        "id": _identifier("ANOM", f"ewma|{src_ip}|{minute}"),
+                        "alert_id": alert["id"],
+                        "detected_at": alert["timestamp"],
+                        "type": "ewma",
+                        "score": min(100, max(1, round((count / ewma) * 20))),
+                        "explanation": f"Alert rate for {src_ip} spikes above its EWMA baseline",
+                        "evidence": json.dumps(
+                            {"src_ip": src_ip, "minute": minute, "count": count, "ewma": ewma}
+                        ),
+                        "status": "new",
+                    }
+                )
+            ewma = float(count) if ewma is None else alpha * count + (1 - alpha) * ewma
+    return anomalies
+
+
 def _anomalies(alerts):
     anomalies = []
     counts = Counter(alert["src_ip"] for alert in alerts if alert["src_ip"])
@@ -47,6 +94,8 @@ def _anomalies(alerts):
                     }
                 )
 
+    anomalies.extend(_ewma_anomalies(alerts))
+
     if len(alerts) >= 5:
         port_counts = Counter(
             alert["dest_port"] for alert in alerts if alert["dest_port"] is not None
@@ -64,6 +113,25 @@ def _anomalies(alerts):
                     "score": 20,
                     "explanation": f"Destination port {port} appears only once",
                     "evidence": json.dumps({"dest_port": port, "count": count}),
+                    "status": "new",
+                }
+            )
+        destination_counts = Counter(
+            alert["dest_ip"] for alert in alerts if alert["dest_ip"]
+        )
+        for dest_ip, count in destination_counts.items():
+            if count != 1:
+                continue
+            alert = next(item for item in alerts if item["dest_ip"] == dest_ip)
+            anomalies.append(
+                {
+                    "id": _identifier("ANOM", f"rare_destination|{dest_ip}"),
+                    "alert_id": alert["id"],
+                    "detected_at": alert["timestamp"],
+                    "type": "rare_destination",
+                    "score": 20,
+                    "explanation": f"Destination {dest_ip} appears only once",
+                    "evidence": json.dumps({"dest_ip": dest_ip, "count": count}),
                     "status": "new",
                 }
             )
@@ -101,6 +169,10 @@ def _incidents(alerts, anomalies):
             first = window[0]
             last = window[-1]
             signature = first["signature"] or str(signature_id)
+            signature_counts = Counter(
+                alert["signature"] or str(alert["signature_id"]) for alert in window
+            )
+            top_signature, top_count = signature_counts.most_common(1)[0]
             alert_ids = {alert["id"] for alert in window}
             incidents.append(
                 {
@@ -114,8 +186,8 @@ def _incidents(alerts, anomalies):
                         "title": f"Repeated {signature} from {src_ip} to {dest_ip}",
                         "severity": max(alert["severity"] or 0 for alert in window),
                         "summary": (
-                            f"{len(window)} alerts for {signature} between "
-                            f"{src_ip} and {dest_ip}"
+                            f"{len(window)} alerts; top signature '{top_signature}' "
+                            f"({top_count}) between {src_ip} and {dest_ip}"
                         ),
                     },
                     "alert_ids": [alert["id"] for alert in window],

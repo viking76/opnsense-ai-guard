@@ -45,6 +45,15 @@ class PluginStaticTests(unittest.TestCase):
         ]:
             self.assertIn(snippet, text)
 
+    def test_analysis_controller_guards_exec_and_validates_payload(self):
+        text = (
+            MVC / "controllers/OPNsense/AIGuard/Api/AnalysisController.php"
+        ).read_text(encoding="utf-8")
+        self.assertIn("function_exists('exec')", text)
+        self.assertIn("invalid validation payload", text)
+        self.assertIn("Throwable", text)
+        self.assertIn("in_array", text)
+
     def test_settings_controller_uses_mutable_model_base(self):
         text = (
             MVC / "controllers/OPNsense/AIGuard/Api/GeneralController.php"

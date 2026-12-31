@@ -29,6 +29,21 @@ def make_alert(event_id, timestamp, src_ip, dest_ip, dest_port, signature_id):
     }
 
 
+def make_analysis_alert(
+    event_id, timestamp, src_ip, dest_ip, dest_port=443, signature_id=1000, signature=None
+):
+    return {
+        "id": event_id,
+        "timestamp": timestamp,
+        "src_ip": src_ip,
+        "dest_ip": dest_ip,
+        "dest_port": dest_port,
+        "signature_id": signature_id,
+        "signature": signature or f"Signature {signature_id}",
+        "severity": 2,
+    }
+
+
 class AIGuardTests(unittest.TestCase):
     def setUp(self):
         self.tempdir = tempfile.TemporaryDirectory()
@@ -336,6 +351,116 @@ class AIGuardTests(unittest.TestCase):
         payload = json.loads(output)
         self.assertEqual(payload["status"], "ok")
         self.assertEqual(payload["alerts"], 7)
+
+
+    def test_ewma_anomaly_detects_spike(self):
+        alerts = [
+            make_analysis_alert(
+                f"BASE{index}",
+                f"2026-01-01T00:0{index}:00Z",
+                "192.0.2.50",
+                "198.51.100.50",
+            )
+            for index in range(3)
+        ]
+        alerts.extend(
+            make_analysis_alert(
+                f"SPIKE{index}",
+                f"2026-01-01T00:03:0{index}Z",
+                "192.0.2.50",
+                "198.51.100.50",
+            )
+            for index in range(5)
+        )
+        anomalies = analysis._anomalies(alerts)
+        self.assertTrue(any(anomaly["type"] == "ewma" for anomaly in anomalies))
+
+    def test_ewma_ignores_steady_rate(self):
+        alerts = [
+            make_analysis_alert(
+                f"STEADY{index}",
+                f"2026-01-01T00:0{index}:00Z",
+                "192.0.2.51",
+                "198.51.100.51",
+            )
+            for index in range(5)
+        ]
+        anomalies = analysis._anomalies(alerts)
+        self.assertFalse(any(anomaly["type"] == "ewma" for anomaly in anomalies))
+
+    def test_rare_destination_anomaly_is_detected(self):
+        self.run_cli(["process", "--eve", str(self.eve), "--db", str(self.db)])
+        connection = storage.connect(self.db)
+        rows = connection.execute(
+            "SELECT type FROM anomalies WHERE type = 'rare_destination'"
+        ).fetchall()
+        self.assertGreaterEqual(len(rows), 1)
+
+    def test_incident_summary_contains_top_signature(self):
+        alerts = [
+            make_analysis_alert(
+                "SUM0",
+                "2026-01-01T00:00:00Z",
+                "192.0.2.60",
+                "198.51.100.60",
+                signature="Sig A",
+            ),
+            make_analysis_alert(
+                "SUM1",
+                "2026-01-01T00:01:00Z",
+                "192.0.2.60",
+                "198.51.100.60",
+                signature="Sig A",
+            ),
+            make_analysis_alert(
+                "SUM2",
+                "2026-01-01T00:02:00Z",
+                "192.0.2.60",
+                "198.51.100.60",
+                signature="Sig B",
+            ),
+        ]
+        incidents = analysis._incidents(alerts, [])
+        self.assertEqual(len(incidents), 1)
+        summary = incidents[0]["entity"]["summary"]
+        self.assertIn("Sig A", summary)
+        self.assertIn("2", summary)
+
+
+    def test_validate_unknown_entity_returns_structured_error(self):
+        result, output = self.run_cli(
+            [
+                "validate",
+                "--db",
+                str(self.db),
+                "--entity-type",
+                "anomaly",
+                "--entity-id",
+                "ANOM-UNKNOWN",
+                "--action",
+                "confirm",
+            ]
+        )
+        self.assertEqual(result, 1)
+        payload = json.loads(output)
+        self.assertEqual(payload["status"], "error")
+        self.assertIn("not found", payload["error"])
+        connection = storage.connect(self.db)
+        self.assertEqual(
+            connection.execute("SELECT COUNT(*) FROM validations").fetchone()[0],
+            0,
+        )
+
+    def test_list_commands_reject_invalid_limit(self):
+        for command in ["list-anomalies", "list-incidents"]:
+            with self.subTest(command=command):
+                result, output = self.run_cli(
+                    [command, "--db", str(self.db), "--limit", "0"]
+                )
+                self.assertEqual(result, 1)
+                payload = json.loads(output)
+                self.assertEqual(payload["status"], "error")
+                self.assertIn("limit", payload["error"])
 
 
 if __name__ == "__main__":

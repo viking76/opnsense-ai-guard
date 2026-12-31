@@ -24,11 +24,25 @@ class AnalysisController extends ApiControllerBase
 
     public function validateAction(): array
     {
+        $entityType = (string)$this->request->get('entity_type');
+        $entityId = (string)$this->request->get('entity_id');
+        $action = (string)$this->request->get('action');
+        if (
+            !in_array($entityType, ['anomaly', 'incident'], true)
+            || $entityId === ''
+            || !in_array($action, ['confirm', 'dismiss'], true)
+        ) {
+            return [
+                'status' => 'error',
+                'error' => 'invalid validation payload',
+                'fields' => ['entity_type', 'entity_id', 'action'],
+            ];
+        }
         $arguments = [
             'validate',
-            '--entity-type', (string)$this->request->get('entity_type'),
-            '--entity-id', (string)$this->request->get('entity_id'),
-            '--action', (string)$this->request->get('action'),
+            '--entity-type', $entityType,
+            '--entity-id', $entityId,
+            '--action', $action,
             '--decided-by', (string)$this->request->get('decided_by', 'admin'),
             '--comment', (string)$this->request->get('comment', ''),
         ];
@@ -50,9 +64,25 @@ class AnalysisController extends ApiControllerBase
         }
         $command .= ' 2>&1';
 
+        if (!function_exists('exec')) {
+            return [
+                'status' => 'unavailable',
+                'error' => 'PHP exec function is disabled',
+                'command' => $command,
+            ];
+        }
+
         $output = [];
         $returnCode = 0;
-        exec($command, $output, $returnCode);
+        try {
+            exec($command, $output, $returnCode);
+        } catch (\Throwable $error) {
+            return [
+                'status' => 'unavailable',
+                'error' => $error->getMessage(),
+                'command' => $command,
+            ];
+        }
         $text = implode("\n", $output);
         $decoded = json_decode($text, true);
         if (!is_array($decoded)) {

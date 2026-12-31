@@ -1,12 +1,14 @@
+import io
 import json
 import sys
 import unittest
+import urllib.error
 from pathlib import Path
 from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "ai"))
 
-from ai_guard.ids_client import IdsClient
+from ai_guard.ids_client import IdsClient, IdsClientError
 
 
 class FakeResponse:
@@ -91,7 +93,7 @@ class IdsClientTests(unittest.TestCase):
         self.assertEqual(request.method, "GET")
         self.assertTrue(request.full_url.endswith("/api/ids/service/get_alert_logs"))
 
-    def test_invalid_json_raises_decode_error(self):
+    def test_invalid_json_raises_client_error(self):
         class RawResponse:
             def __enter__(self):
                 return self
@@ -103,8 +105,41 @@ class IdsClientTests(unittest.TestCase):
                 return b"not-json"
 
         with patch("urllib.request.urlopen", return_value=RawResponse()):
-            with self.assertRaises(json.JSONDecodeError):
+            with self.assertRaises(IdsClientError) as context:
                 IdsClient("https://firewall.example").status()
+        message = str(context.exception)
+        self.assertIn("invalid JSON response", message)
+        self.assertIn("/api/ids/service/status", message)
+
+    def test_http_error_includes_status_url_and_body(self):
+        url = "https://firewall.example/api/ids/service/status"
+        error = urllib.error.HTTPError(url, 500, "Server Error", None, io.BytesIO(b"boom"))
+        with patch("urllib.request.urlopen", side_effect=error):
+            with self.assertRaises(IdsClientError) as context:
+                IdsClient("https://firewall.example").status()
+        message = str(context.exception)
+        self.assertIn("HTTP 500", message)
+        self.assertIn(url, message)
+        self.assertIn("boom", message)
+
+    def test_url_error_has_comprehensive_diagnostic(self):
+        url = "https://firewall.example/api/ids/service/status"
+        with patch(
+            "urllib.request.urlopen",
+            side_effect=urllib.error.URLError("connection refused"),
+        ):
+            with self.assertRaises(IdsClientError) as context:
+                IdsClient("https://firewall.example").status()
+        message = str(context.exception)
+        self.assertIn("GET", message)
+        self.assertIn(url, message)
+        self.assertIn("connection refused", message)
+
+    def test_timeout_is_wrapped(self):
+        with patch("urllib.request.urlopen", side_effect=TimeoutError("timed out")):
+            with self.assertRaises(IdsClientError) as context:
+                IdsClient("https://firewall.example").status()
+        self.assertIn("timed out", str(context.exception))
 
 
 if __name__ == "__main__":
