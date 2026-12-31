@@ -1,0 +1,7 @@
+<menu>
+  <Services>
+    <AIGuard cssClass="fa fa-brain">
+      <General url="/ui/ai_guard/general/index" order="10"/>
+    </AIGuard>
+  </Services>
+</menu>

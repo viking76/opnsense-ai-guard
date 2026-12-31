@@ -52,15 +52,15 @@ description: "Task list for OPNsense AI Guard V1"
 ### T008 Créer le manifeste de build avec versions, dépendances, options et cible x86_64.
 **Phase**: 2 | **Module**: build | **Priority**: High | **Dependencies**: [T006] | **Estimate**: 1 day
 **Status**: COMPLETED
-- [ ] T009 Encapsuler les scripts OPNsense/FreeBSD existants dans `build/scripts/`.
+### T009 Encapsuler les scripts OPNsense/FreeBSD existants dans `build/scripts/`.
   **Phase**: 2 | **Module**: build | **Priority**: Medium | **Dependencies**: [T006] | **Estimate**: 1 day
-  **Status**: PENDING
-- [ ] T010 Ajouter les journaux, codes d’erreur et l’arrêt propre en cas d’échec dans le master.
+  **Status**: COMPLETED
+### T010 Ajouter les journaux, codes d’erreur et l’arrêt propre en cas d’échec dans le master.
   **Phase**: 2 | **Module**: build | **Priority**: High | **Dependencies**: [T007, T008, T009] | **Estimate**: 1 day
-  **Status**: PENDING
-- [ ] T011 [P] Ajouter les tests de build reproductible dans `tests/build/`.
+  **Status**: COMPLETED
+### T011 [P] Ajouter les tests de build reproductible dans `tests/build/`.
   **Phase**: 2 | **Module**: build | **Priority**: Medium | **Dependencies**: [T007, T008] | **Estimate**: 1 day
-  **Status**: PENDING
+  **Status**: COMPLETED
 ### T012 [P] Mettre à jour `docs/BUILD.md` avec l’usage du master.
 **Phase**: 2 | **Module**: docs | **Priority**: Low | **Dependencies**: [T007] | **Estimate**: 0.5 days
 **Status**: COMPLETED
@@ -77,25 +77,25 @@ description: "Task list for OPNsense AI Guard V1"
 
 - [ ] T013 [P] [US1] Ajouter les tests de boot et d’installation ISO dans `tests/iso/`.
   **Phase**: 3 | **Module**: iso | **Priority**: High | **Dependencies**: [T010, T011, T012] | **Estimate**: 1 day
-  **Status**: PENDING
+  **Status**: BLOCKED
 - [ ] T014 [P] [US1] Ajouter les tests routage, NAT, VLAN et filtrage dans `tests/iso/`.
   **Phase**: 3 | **Module**: iso | **Priority**: High | **Dependencies**: [T010, T011, T012] | **Estimate**: 1 day
-  **Status**: PENDING
+  **Status**: BLOCKED
 
 ### Implementation for User Story 1
 
 - [ ] T015 [US1] Implémenter l’assemblage de l’ISO OPNsense x86_64 UEFI dans le master de build.
   **Phase**: 3 | **Module**: iso | **Priority**: High | **Dependencies**: [T013, T014] | **Estimate**: 3 days
-  **Status**: PENDING
+  **Status**: BLOCKED
 - [ ] T016 [US1] Configurer routage, NAT, VLAN et règles pare-feu via l’intégration OPNsense confirmée.
   **Phase**: 3 | **Module**: firewall | **Priority**: High | **Dependencies**: [T015] | **Estimate**: 2 days
-  **Status**: PENDING
+  **Status**: BLOCKED
 - [ ] T017 [US1] Implémenter l’installation et la configuration initiale avec administration web OPNsense.
   **Phase**: 3 | **Module**: iso | **Priority**: High | **Dependencies**: [T016] | **Estimate**: 2 days
-  **Status**: PENDING
+  **Status**: BLOCKED
 - [ ] T018 [US1] Documenter la sauvegarde et la restauration dans `docs/`.
   **Phase**: 3 | **Module**: docs | **Priority**: Medium | **Dependencies**: [T017] | **Estimate**: 0.5 days
-  **Status**: PENDING
+  **Status**: BLOCKED
 
 **Checkpoint**: User Story 1 est fonctionnelle et testable indépendamment.
 
@@ -109,25 +109,25 @@ description: "Task list for OPNsense AI Guard V1"
 
 - [ ] T019 [P] [US2] Ajouter les tests de détection Suricata dans `tests/ids/`.
   **Phase**: 4 | **Module**: ids | **Priority**: High | **Dependencies**: [T018] | **Estimate**: 1 day
-  **Status**: PENDING
+  **Status**: BLOCKED
 - [ ] T020 [P] [US2] Ajouter les tests de blocage IPS dans `tests/ids/`.
   **Phase**: 4 | **Module**: ids | **Priority**: High | **Dependencies**: [T018] | **Estimate**: 1 day
-  **Status**: PENDING
+  **Status**: BLOCKED
 
 ### Implementation for User Story 2
 
 - [ ] T021 [US2] Intégrer Suricata selon le choix documenté dans `research.md`.
   **Phase**: 4 | **Module**: ids | **Priority**: High | **Dependencies**: [T019, T020] | **Estimate**: 2 days
-  **Status**: PENDING
+  **Status**: BLOCKED
 - [ ] T022 [US2] Configurer le mode IDS et la gestion des signatures.
   **Phase**: 4 | **Module**: ids | **Priority**: High | **Dependencies**: [T021] | **Estimate**: 1 day
-  **Status**: PENDING
+  **Status**: BLOCKED
 - [ ] T023 [US2] Configurer le mode IPS avec règles de blocage validées par un administrateur.
   **Phase**: 4 | **Module**: ids | **Priority**: High | **Dependencies**: [T022] | **Estimate**: 2 days
-  **Status**: PENDING
+  **Status**: BLOCKED
 - [ ] T024 [US2] Centraliser les alertes Suricata et les journaux du pare-feu pour consultation.
   **Phase**: 4 | **Module**: ids | **Priority**: High | **Dependencies**: [T023] | **Estimate**: 1 day
-  **Status**: PENDING
+  **Status**: BLOCKED
 
 **Checkpoint**: User Stories 1 et 2 fonctionnent ensemble et restent testables indépendamment.
 
@@ -139,50 +139,50 @@ description: "Task list for OPNsense AI Guard V1"
 
 ### Tests for User Story 3
 
-- [ ] T025 [P] [US3] Ajouter les tests d’absence d’appels externes dans `tests/ai/`.
+### T025 [P] [US3] Ajouter les tests d’absence d’appels externes dans `tests/ai/`.
   **Phase**: 5 | **Module**: ai | **Priority**: High | **Dependencies**: [T024] | **Estimate**: 1 day
-  **Status**: PENDING
-- [ ] T026 [P] [US3] Ajouter les tests d’absence de blocage automatique par l’IA dans `tests/ai/`.
+  **Status**: COMPLETED
+### T026 [P] [US3] Ajouter les tests d’absence de blocage automatique par l’IA dans `tests/ai/`.
   **Phase**: 5 | **Module**: ai | **Priority**: High | **Dependencies**: [T024] | **Estimate**: 1 day
-  **Status**: PENDING
-- [ ] T027 [P] [US3] Ajouter les tests des scores, corrélations et résumés dans `tests/ai/`.
+  **Status**: COMPLETED
+### T027 [P] [US3] Ajouter les tests des scores, corrélations et résumés dans `tests/ai/`.
   **Phase**: 5 | **Module**: ai | **Priority**: Medium | **Dependencies**: [T024] | **Estimate**: 1 day
-  **Status**: PENDING
+  **Status**: COMPLETED
 
 ### Implementation for User Story 3
 
-- [ ] T028 [US3] Implémenter la détection d’anomalies statistiques à partir des journaux locaux.
+### T028 [US3] Implémenter la détection d’anomalies statistiques à partir des journaux locaux.
   **Phase**: 5 | **Module**: ai | **Priority**: High | **Dependencies**: [T025, T026, T027] | **Estimate**: 3 days
-  **Status**: PENDING
-- [ ] T029 [US3] Implémenter la corrélation des alertes et le regroupement en incidents.
+  **Status**: COMPLETED
+### T029 [US3] Implémenter la corrélation des alertes et le regroupement en incidents.
   **Phase**: 5 | **Module**: ai | **Priority**: High | **Dependencies**: [T028] | **Estimate**: 2 days
-  **Status**: PENDING
-- [ ] T030 [US3] Implémenter les résumés extractifs et recommandations de triage.
+  **Status**: COMPLETED
+### T030 [US3] Implémenter les résumés extractifs et recommandations de triage.
   **Phase**: 5 | **Module**: ai | **Priority**: Medium | **Dependencies**: [T029] | **Estimate**: 2 days
-  **Status**: PENDING
-- [ ] T031 [US3] Intégrer les analyses IA dans l’interface d’administration OPNsense.
+  **Status**: COMPLETED
+### T031 [US3] Intégrer les analyses IA dans l’interface d’administration OPNsense.
   **Phase**: 5 | **Module**: plugin | **Priority**: High | **Dependencies**: [T030] | **Estimate**: 3 days
-  **Status**: PENDING
-- [ ] T032 [US3] Implémenter la désactivation de l’IA et le fonctionnement dégradé sécurisé.
+  **Status**: COMPLETED
+### T032 [US3] Implémenter la désactivation de l’IA et le fonctionnement dégradé sécurisé.
   **Phase**: 5 | **Module**: ai | **Priority**: High | **Dependencies**: [T031] | **Estimate**: 1 day
-  **Status**: PENDING
+  **Status**: COMPLETED
 
 **Checkpoint**: User Story 3 est fonctionnelle sans compromettre le pare-feu ou Suricata.
 
 ## Phase 6: Polish & Cross-Cutting Concerns
 
-- [ ] T033 [P] Compléter la documentation installation, build et utilisation dans `docs/`.
+### T033 [P] Compléter la documentation installation, build et utilisation dans `docs/`.
   **Phase**: 6 | **Module**: docs | **Priority**: Low | **Dependencies**: [T032] | **Estimate**: 1 day
-  **Status**: PENDING
+  **Status**: COMPLETED
 - [ ] T034 Mesurer la consommation de ressources sur le matériel de référence.
   **Phase**: 6 | **Module**: ai | **Priority**: Medium | **Dependencies**: [T032] | **Estimate**: 1 day
-  **Status**: PENDING
-- [ ] T035 Réaliser la revue de sécurité : authentification, journalisation et absence de secrets dans l’ISO.
+  **Status**: BLOCKED
+### T035 Réaliser la revue de sécurité : authentification, journalisation et absence de secrets dans l’ISO.
   **Phase**: 6 | **Module**: security | **Priority**: High | **Dependencies**: [T032] | **Estimate**: 1 day
-  **Status**: PENDING
+  **Status**: COMPLETED
 - [ ] T036 Exécuter tous les critères d’acceptation de `SPEC.md` et valider `quickstart.md`.
   **Phase**: 6 | **Module**: validation | **Priority**: High | **Dependencies**: [T033, T034, T035] | **Estimate**: 2 days
-  **Status**: PENDING
+  **Status**: BLOCKED
 
 ## Dependencies & Execution Order
 

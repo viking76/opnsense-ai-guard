@@ -1,0 +1,28 @@
+# AI Guard service
+
+## Local processing
+
+Run the AI service from the repository root:
+
+```sh
+PYTHONPATH=ai python3 -m ai_guard process --eve /path/to/eve.json --db /tmp/ai-guard.sqlite
+PYTHONPATH=ai python3 -m ai_guard status --db /tmp/ai-guard.sqlite
+PYTHONPATH=ai python3 -m ai_guard list-anomalies --db /tmp/ai-guard.sqlite
+PYTHONPATH=ai python3 -m ai_guard list-incidents --db /tmp/ai-guard.sqlite
+```
+
+The service uses only local Suricata EVE JSON and firewall logs. It makes no external network calls and exposes no traffic blocking action.
+
+## OPNsense plugin
+
+The `os-ai-guard` plugin exposes status, anomalies, incidents and administrator validation through OPNsense MVC controllers. Settings are available under **Services → AI Guard → General**.
+
+## Tests
+
+```sh
+python3 -m unittest discover -s tests/ai -v
+```
+
+## Degraded mode
+
+If the database or AI service is unavailable, the plugin reports `unavailable`. The OPNsense firewall and native Suricata IDS/IPS continue to operate.

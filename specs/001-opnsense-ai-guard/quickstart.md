@@ -34,6 +34,14 @@
 - Execute local-only and no-automatic-blocking tests in `tests/ai/`.
 - Confirm that disabling the AI service does not affect the firewall or Suricata.
 
+## AI service
+
+```sh
+PYTHONPATH=ai python3 -m ai_guard process --eve /path/to/eve.json --db /tmp/ai-guard.sqlite
+PYTHONPATH=ai python3 -m ai_guard status --db /tmp/ai-guard.sqlite
+python3 -m unittest discover -s tests/ai -v
+```
+
 ## Backup and updates
 
 - Back up the OPNsense configuration and `/var/db/opnsense-ai-guard.sqlite`.

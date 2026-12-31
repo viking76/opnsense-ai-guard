@@ -78,26 +78,10 @@ fn parse_options(args: &[String]) -> Result<(PathBuf, bool), String> {
 fn build(manifest: &Manifest, dry_run: bool) -> Result<(), String> {
     let tools_dir =
         env::var("OPNSENSE_TOOLS_DIR").unwrap_or_else(|_| "/usr/opnsense/tools".to_string());
-    let version = format!("VERSION={}", manifest.opnsense_version);
-    let timestamp = format!("TIMESTAMP={}", manifest.timestamp);
-    let update_args = vec![
-        "-C".to_string(),
-        tools_dir.clone(),
-        "update".to_string(),
-        version.clone(),
-    ];
-    let dvd_args = vec![
-        "-C".to_string(),
-        tools_dir,
-        "dvd".to_string(),
-        version,
-        "UEFI=dvd".to_string(),
-        timestamp,
-    ];
 
     if dry_run {
-        println!("+ make {}", update_args.join(" "));
-        println!("+ make {}", dvd_args.join(" "));
+        println!("+ sh build/scripts/opnsense-update.sh");
+        println!("+ sh build/scripts/opnsense-dvd.sh");
         return Ok(());
     }
 
@@ -108,8 +92,18 @@ fn build(manifest: &Manifest, dry_run: bool) -> Result<(), String> {
         ));
     }
 
-    run_command("make", &update_args)?;
-    run_command("make", &dvd_args)?;
+    let update_env = [
+        ("OPNSENSE_TOOLS_DIR", tools_dir.clone()),
+        ("OPNSENSE_VERSION", manifest.opnsense_version.clone()),
+    ];
+    let dvd_env = [
+        ("OPNSENSE_TOOLS_DIR", tools_dir),
+        ("OPNSENSE_VERSION", manifest.opnsense_version.clone()),
+        ("OPNSENSE_TIMESTAMP", manifest.timestamp.to_string()),
+    ];
+
+    run_script("build/scripts/opnsense-update.sh", &update_env)?;
+    run_script("build/scripts/opnsense-dvd.sh", &dvd_env)?;
     println!("build completed; images are in the OPNsense tools images directory");
     Ok(())
 }
@@ -159,6 +153,23 @@ fn run_command(program: &str, args: &[String]) -> Result<(), String> {
         Ok(())
     } else {
         Err(format!("command failed: {} {}", program, args.join(" ")))
+    }
+}
+
+fn run_script(script: &str, envs: &[(&str, String)]) -> Result<(), String> {
+    println!("+ sh {}", script);
+    let mut command = Command::new("sh");
+    command.arg(script);
+    for (key, value) in envs {
+        command.env(key, value);
+    }
+    let status = command
+        .status()
+        .map_err(|error| format!("failed to start sh {}: {}", script, error))?;
+    if status.success() {
+        Ok(())
+    } else {
+        Err(format!("script failed: sh {}", script))
     }
 }
 

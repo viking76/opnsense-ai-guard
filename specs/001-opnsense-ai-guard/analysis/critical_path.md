@@ -1,6 +1,6 @@
 # Critical Path Analysis
 **File**: specs/001-opnsense-ai-guard/tasks.md
-**Analyzed**: 2026-12-31T01:01:13.398940
+**Analyzed**: 2026-12-31T01:07:53.398905
 
 ## Critical Path
 

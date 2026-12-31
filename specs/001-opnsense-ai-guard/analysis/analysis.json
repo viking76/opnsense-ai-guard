@@ -1,6 +1,6 @@
 {
   "meta": {
-    "analyzed_at": "2026-12-31T01:01:13.398940",
+    "analyzed_at": "2026-12-31T01:07:53.398905",
     "tasks_file": "specs/001-opnsense-ai-guard/tasks.md",
     "version": "0.1.0",
     "thresholds": {
@@ -365,7 +365,7 @@
       "estimate_days": 1.0,
       "description": "Encapsuler les scripts OPNsense/FreeBSD existants dans `build/scripts/`.",
       "acceptance_criteria": [],
-      "status": "PENDING",
+      "status": "COMPLETED",
       "implementation_path": null,
       "parallel": false,
       "user_story": null,
@@ -409,7 +409,7 @@
       "estimate_days": 1.0,
       "description": "Ajouter les journaux, codes d\u2019erreur et l\u2019arr\u00eat propre en cas d\u2019\u00e9chec dans le master.",
       "acceptance_criteria": [],
-      "status": "PENDING",
+      "status": "COMPLETED",
       "implementation_path": null,
       "parallel": false,
       "user_story": null,
@@ -452,7 +452,7 @@
       "estimate_days": 1.0,
       "description": "[P] Ajouter les tests de build reproductible dans `tests/build/`.",
       "acceptance_criteria": [],
-      "status": "PENDING",
+      "status": "COMPLETED",
       "implementation_path": null,
       "parallel": true,
       "user_story": null,
@@ -538,7 +538,7 @@
       "estimate_days": 1.0,
       "description": "[P] [US1] Ajouter les tests de boot et d\u2019installation ISO dans `tests/iso/`.",
       "acceptance_criteria": [],
-      "status": "PENDING",
+      "status": "BLOCKED",
       "implementation_path": null,
       "parallel": true,
       "user_story": "US1",
@@ -581,7 +581,7 @@
       "estimate_days": 1.0,
       "description": "[P] [US1] Ajouter les tests routage, NAT, VLAN et filtrage dans `tests/iso/`.",
       "acceptance_criteria": [],
-      "status": "PENDING",
+      "status": "BLOCKED",
       "implementation_path": null,
       "parallel": true,
       "user_story": "US1",
@@ -623,7 +623,7 @@
       "estimate_days": 3.0,
       "description": "[US1] Impl\u00e9menter l\u2019assemblage de l\u2019ISO OPNsense x86_64 UEFI dans le master de build.",
       "acceptance_criteria": [],
-      "status": "PENDING",
+      "status": "BLOCKED",
       "implementation_path": null,
       "parallel": false,
       "user_story": "US1",
@@ -664,7 +664,7 @@
       "estimate_days": 2.0,
       "description": "[US1] Configurer routage, NAT, VLAN et r\u00e8gles pare-feu via l\u2019int\u00e9gration OPNsense confirm\u00e9e.",
       "acceptance_criteria": [],
-      "status": "PENDING",
+      "status": "BLOCKED",
       "implementation_path": null,
       "parallel": false,
       "user_story": "US1",
@@ -706,7 +706,7 @@
       "estimate_days": 2.0,
       "description": "[US1] Impl\u00e9menter l\u2019installation et la configuration initiale avec administration web OPNsense.",
       "acceptance_criteria": [],
-      "status": "PENDING",
+      "status": "BLOCKED",
       "implementation_path": null,
       "parallel": false,
       "user_story": "US1",
@@ -748,7 +748,7 @@
       "estimate_days": 0.5,
       "description": "[US1] Documenter la sauvegarde et la restauration dans `docs/`.",
       "acceptance_criteria": [],
-      "status": "PENDING",
+      "status": "BLOCKED",
       "implementation_path": null,
       "parallel": false,
       "user_story": "US1",
@@ -790,7 +790,7 @@
       "estimate_days": 1.0,
       "description": "[P] [US2] Ajouter les tests de d\u00e9tection Suricata dans `tests/ids/`.",
       "acceptance_criteria": [],
-      "status": "PENDING",
+      "status": "BLOCKED",
       "implementation_path": null,
       "parallel": true,
       "user_story": "US2",
@@ -831,7 +831,7 @@
       "estimate_days": 1.0,
       "description": "[P] [US2] Ajouter les tests de blocage IPS dans `tests/ids/`.",
       "acceptance_criteria": [],
-      "status": "PENDING",
+      "status": "BLOCKED",
       "implementation_path": null,
       "parallel": true,
       "user_story": "US2",
@@ -873,7 +873,7 @@
       "estimate_days": 2.0,
       "description": "[US2] Int\u00e9grer Suricata selon le choix document\u00e9 dans `research.md`.",
       "acceptance_criteria": [],
-      "status": "PENDING",
+      "status": "BLOCKED",
       "implementation_path": null,
       "parallel": false,
       "user_story": "US2",
@@ -914,7 +914,7 @@
       "estimate_days": 1.0,
       "description": "[US2] Configurer le mode IDS et la gestion des signatures.",
       "acceptance_criteria": [],
-      "status": "PENDING",
+      "status": "BLOCKED",
       "implementation_path": null,
       "parallel": false,
       "user_story": "US2",
@@ -957,7 +957,7 @@
       "estimate_days": 2.0,
       "description": "[US2] Configurer le mode IPS avec r\u00e8gles de blocage valid\u00e9es par un administrateur.",
       "acceptance_criteria": [],
-      "status": "PENDING",
+      "status": "BLOCKED",
       "implementation_path": null,
       "parallel": false,
       "user_story": "US2",
@@ -1000,7 +1000,7 @@
       "estimate_days": 1.0,
       "description": "[US2] Centraliser les alertes Suricata et les journaux du pare-feu pour consultation.",
       "acceptance_criteria": [],
-      "status": "PENDING",
+      "status": "BLOCKED",
       "implementation_path": null,
       "parallel": false,
       "user_story": "US2",
@@ -1043,7 +1043,7 @@
       "estimate_days": 1.0,
       "description": "[P] [US3] Ajouter les tests d\u2019absence d\u2019appels externes dans `tests/ai/`.",
       "acceptance_criteria": [],
-      "status": "PENDING",
+      "status": "COMPLETED",
       "implementation_path": null,
       "parallel": true,
       "user_story": "US3",
@@ -1084,7 +1084,7 @@
       "estimate_days": 1.0,
       "description": "[P] [US3] Ajouter les tests d\u2019absence de blocage automatique par l\u2019IA dans `tests/ai/`.",
       "acceptance_criteria": [],
-      "status": "PENDING",
+      "status": "COMPLETED",
       "implementation_path": null,
       "parallel": true,
       "user_story": "US3",
@@ -1125,7 +1125,7 @@
       "estimate_days": 1.0,
       "description": "[P] [US3] Ajouter les tests des scores, corr\u00e9lations et r\u00e9sum\u00e9s dans `tests/ai/`.",
       "acceptance_criteria": [],
-      "status": "PENDING",
+      "status": "COMPLETED",
       "implementation_path": null,
       "parallel": true,
       "user_story": "US3",
@@ -1168,7 +1168,7 @@
       "estimate_days": 3.0,
       "description": "[US3] Impl\u00e9menter la d\u00e9tection d\u2019anomalies statistiques \u00e0 partir des journaux locaux.",
       "acceptance_criteria": [],
-      "status": "PENDING",
+      "status": "COMPLETED",
       "implementation_path": null,
       "parallel": false,
       "user_story": "US3",
@@ -1209,7 +1209,7 @@
       "estimate_days": 2.0,
       "description": "[US3] Impl\u00e9menter la corr\u00e9lation des alertes et le regroupement en incidents.",
       "acceptance_criteria": [],
-      "status": "PENDING",
+      "status": "COMPLETED",
       "implementation_path": null,
       "parallel": false,
       "user_story": "US3",
@@ -1250,7 +1250,7 @@
       "estimate_days": 2.0,
       "description": "[US3] Impl\u00e9menter les r\u00e9sum\u00e9s extractifs et recommandations de triage.",
       "acceptance_criteria": [],
-      "status": "PENDING",
+      "status": "COMPLETED",
       "implementation_path": null,
       "parallel": false,
       "user_story": "US3",
@@ -1293,7 +1293,7 @@
       "estimate_days": 3.0,
       "description": "[US3] Int\u00e9grer les analyses IA dans l\u2019interface d\u2019administration OPNsense.",
       "acceptance_criteria": [],
-      "status": "PENDING",
+      "status": "COMPLETED",
       "implementation_path": null,
       "parallel": false,
       "user_story": "US3",
@@ -1336,7 +1336,7 @@
       "estimate_days": 1.0,
       "description": "[US3] Impl\u00e9menter la d\u00e9sactivation de l\u2019IA et le fonctionnement d\u00e9grad\u00e9 s\u00e9curis\u00e9.",
       "acceptance_criteria": [],
-      "status": "PENDING",
+      "status": "COMPLETED",
       "implementation_path": null,
       "parallel": false,
       "user_story": "US3",
@@ -1378,7 +1378,7 @@
       "estimate_days": 1.0,
       "description": "[P] Compl\u00e9ter la documentation installation, build et utilisation dans `docs/`.",
       "acceptance_criteria": [],
-      "status": "PENDING",
+      "status": "COMPLETED",
       "implementation_path": null,
       "parallel": true,
       "user_story": null,
@@ -1417,7 +1417,7 @@
       "estimate_days": 1.0,
       "description": "Mesurer la consommation de ressources sur le mat\u00e9riel de r\u00e9f\u00e9rence.",
       "acceptance_criteria": [],
-      "status": "PENDING",
+      "status": "BLOCKED",
       "implementation_path": null,
       "parallel": false,
       "user_story": null,
@@ -1456,7 +1456,7 @@
       "estimate_days": 1.0,
       "description": "R\u00e9aliser la revue de s\u00e9curit\u00e9 : authentification, journalisation et absence de secrets dans l\u2019ISO.",
       "acceptance_criteria": [],
-      "status": "PENDING",
+      "status": "COMPLETED",
       "implementation_path": null,
       "parallel": false,
       "user_story": null,
@@ -1497,7 +1497,7 @@
       "estimate_days": 2.0,
       "description": "Ex\u00e9cuter tous les crit\u00e8res d\u2019acceptation de `SPEC.md` et valider `quickstart.md`.",
       "acceptance_criteria": [],
-      "status": "PENDING",
+      "status": "BLOCKED",
       "implementation_path": null,
       "parallel": false,
       "user_story": null,
@@ -1565,19 +1565,19 @@
     ],
     "edges": [
       [
-        "T010",
-        "T014"
-      ],
-      [
         "T019",
         "T021"
       ],
       [
-        "T026",
-        "T028"
+        "T014",
+        "T015"
       ],
       [
-        "T007",
+        "T005",
+        "T006"
+      ],
+      [
+        "T009",
         "T010"
       ],
       [
@@ -1585,95 +1585,67 @@
         "T007"
       ],
       [
-        "T004",
-        "T005"
+        "T008",
+        "T010"
+      ],
+      [
+        "T013",
+        "T015"
+      ],
+      [
+        "T032",
+        "T035"
+      ],
+      [
+        "T011",
+        "T014"
       ],
       [
         "T035",
         "T036"
       ],
       [
+        "T031",
+        "T032"
+      ],
+      [
         "T007",
         "T012"
       ],
       [
-        "T006",
-        "T008"
-      ],
-      [
-        "T033",
-        "T036"
-      ],
-      [
-        "T028",
-        "T029"
-      ],
-      [
-        "T011",
-        "T013"
-      ],
-      [
-        "T016",
-        "T017"
-      ],
-      [
-        "T034",
-        "T036"
-      ],
-      [
-        "T012",
-        "T013"
-      ],
-      [
-        "T024",
-        "T027"
-      ],
-      [
         "T007",
-        "T011"
-      ],
-      [
-        "T011",
-        "T014"
-      ],
-      [
-        "T012",
-        "T014"
-      ],
-      [
-        "T015",
-        "T016"
-      ],
-      [
-        "T006",
-        "T009"
-      ],
-      [
-        "T023",
-        "T024"
-      ],
-      [
-        "T009",
         "T010"
-      ],
-      [
-        "T018",
-        "T020"
       ],
       [
         "T021",
         "T022"
       ],
       [
-        "T014",
-        "T015"
+        "T018",
+        "T020"
+      ],
+      [
+        "T022",
+        "T023"
       ],
       [
         "T008",
-        "T010"
+        "T011"
       ],
       [
-        "T025",
+        "T010",
+        "T014"
+      ],
+      [
+        "T027",
+        "T028"
+      ],
+      [
+        "T012",
+        "T013"
+      ],
+      [
+        "T026",
         "T028"
       ],
       [
@@ -1681,80 +1653,108 @@
         "T005"
       ],
       [
-        "T017",
-        "T018"
+        "T020",
+        "T021"
+      ],
+      [
+        "T023",
+        "T024"
       ],
       [
         "T030",
         "T031"
       ],
       [
-        "T018",
-        "T019"
+        "T032",
+        "T033"
       ],
       [
         "T024",
-        "T025"
+        "T027"
       ],
       [
         "T024",
         "T026"
       ],
       [
-        "T002",
-        "T005"
-      ],
-      [
-        "T013",
-        "T015"
-      ],
-      [
-        "T008",
-        "T011"
-      ],
-      [
-        "T020",
-        "T021"
+        "T018",
+        "T019"
       ],
       [
         "T032",
-        "T035"
+        "T034"
+      ],
+      [
+        "T034",
+        "T036"
+      ],
+      [
+        "T004",
+        "T005"
       ],
       [
         "T029",
         "T030"
       ],
       [
-        "T027",
-        "T028"
+        "T011",
+        "T013"
       ],
       [
-        "T005",
-        "T006"
+        "T007",
+        "T011"
       ],
       [
-        "T032",
-        "T033"
+        "T033",
+        "T036"
       ],
       [
-        "T022",
-        "T023"
-      ],
-      [
-        "T031",
-        "T032"
+        "T016",
+        "T017"
       ],
       [
         "T003",
         "T005"
       ],
       [
+        "T006",
+        "T008"
+      ],
+      [
+        "T025",
+        "T028"
+      ],
+      [
+        "T028",
+        "T029"
+      ],
+      [
+        "T024",
+        "T025"
+      ],
+      [
         "T010",
         "T013"
       ],
       [
-        "T032",
-        "T034"
+        "T015",
+        "T016"
+      ],
+      [
+        "T017",
+        "T018"
+      ],
+      [
+        "T012",
+        "T014"
+      ],
+      [
+        "T002",
+        "T005"
+      ],
+      [
+        "T006",
+        "T009"
       ]
     ],
     "topological_order": [],
@@ -1909,11 +1909,11 @@
     }
   },
   "stats": {
-    "timestamp": "2026-12-31T01:01:13.398940",
+    "timestamp": "2026-12-31T01:07:53.398905",
     "tasks_file": "specs/001-opnsense-ai-guard/tasks.md",
     "total_tasks": 36,
-    "completed_tasks": 9,
-    "completion_rate": 0.25,
+    "completed_tasks": 22,
+    "completion_rate": 0.6111111111111112,
     "complexity_distribution": {
       "1": 3,
       "2": 10,

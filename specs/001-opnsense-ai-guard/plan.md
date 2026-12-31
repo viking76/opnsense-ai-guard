@@ -94,10 +94,11 @@ tests/                   # Suites de tests par domaine
 - `tasks.md` est créé à partir de la spec et du plan.
 - `speckit-analyzer` a été exécuté ; les résultats sont disponibles dans `analysis/`.
 
-### Phase 3 — Implementation (en cours)
+### Phase 3 — Implementation (logiciel terminé, validation appliance bloquée)
 
-- Le master de build Rust initial est implémenté (T006, T007, T008 et T012).
-- Les tâches T009 à T011 et les user stories restent à implémenter.
+- Foundation T006 à T012 terminée.
+- Service IA Python et plugin OPNsense implémentés (T025 à T033 et T035).
+- Validation ISO/appliance bloquée pour T013 à T024, T034 et T036 : hôte FreeBSD/OPNsense requis.
 
 ## Complexity Tracking
 

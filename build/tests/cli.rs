@@ -61,8 +61,8 @@ fn build_dry_run_prints_opnsense_commands() {
         .expect("run build dry-run");
     assert!(output.status.success());
     let stdout = String::from_utf8_lossy(&output.stdout);
-    assert!(stdout.contains("dvd"));
-    assert!(stdout.contains("UEFI=dvd"));
+    assert!(stdout.contains("opnsense-update.sh"));
+    assert!(stdout.contains("opnsense-dvd.sh"));
 }
 
 #[test]
@@ -74,4 +74,20 @@ fn clean_dry_run_does_not_remove_files() {
         .expect("run clean dry-run");
     assert!(output.status.success());
     assert!(String::from_utf8_lossy(&output.stdout).contains("build/artifacts"));
+}
+
+#[test]
+fn build_dry_run_is_reproducible() {
+    let run = || {
+        Command::new(binary())
+            .current_dir(package_dir())
+            .args(["build", "--dry-run", "--manifest", "manifest.env"])
+            .output()
+            .expect("run build dry-run")
+    };
+    let first = run();
+    let second = run();
+    assert!(first.status.success());
+    assert!(second.status.success());
+    assert_eq!(first.stdout, second.stdout);
 }

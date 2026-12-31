@@ -6,6 +6,8 @@ Projet d’ISO OPNsense/FreeBSD sur mesure pour appliance x86_64 : pare-feu, Sur
 
 - [Spécification V1](docs/SPEC.md)
 - [Contraintes de build](docs/BUILD.md)
+- [Service IA](docs/AI.md)
+- [Revue de sécurité](docs/SECURITY.md)
 - [Plan d’implémentation Spec Kit](specs/001-opnsense-ai-guard/plan.md)
 - [Research — Phase 0](specs/001-opnsense-ai-guard/research.md)
 - [Architecture — Phase 1](specs/001-opnsense-ai-guard/architecture.md)
@@ -17,4 +19,4 @@ Projet d’ISO OPNsense/FreeBSD sur mesure pour appliance x86_64 : pare-feu, Sur
 
 ## Statut
 
-Socle documentaire initial avec spécification, plan, research Phase 0, design Phase 1, tasks Spec Kit et master de build Rust initial. Les composants OPNsense/IA restent à implémenter.
+Master de build Rust, service IA Python et plugin OPNsense initial implémentés. La validation ISO et appliance reste bloquée par l’absence d’hôte FreeBSD/OPNsense.

@@ -1,0 +1,9 @@
+<acl>
+   <page-services-ai-guard>
+      <name>Services: AI Guard</name>
+      <patterns>
+         <pattern>ui/ai_guard/*</pattern>
+         <pattern>api/ai_guard/*</pattern>
+      </patterns>
+   </page-services-ai-guard>
+</acl>

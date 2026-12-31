@@ -1,0 +1,14 @@
+<form>
+    <field>
+        <id>general.enabled</id>
+        <label>Enable AI Guard</label>
+        <type>checkbox</type>
+        <help>Enable local AI analysis in OPNsense.</help>
+    </field>
+    <field>
+        <id>general.database</id>
+        <label>SQLite database</label>
+        <type>text</type>
+        <help>Path to the local AI Guard SQLite database.</help>
+    </field>
+</form>

@@ -1,0 +1,15 @@
+<model>
+    <mount>//OPNsense/ai_guard/general</mount>
+    <description>AI Guard configuration</description>
+    <version>0.0.1</version>
+    <items>
+        <enabled type="BooleanField">
+            <Default>1</Default>
+            <Required>Y</Required>
+        </enabled>
+        <database type="TextField">
+            <Default>/var/db/opnsense-ai-guard.sqlite</Default>
+            <Required>Y</Required>
+        </database>
+    </items>
+</model>

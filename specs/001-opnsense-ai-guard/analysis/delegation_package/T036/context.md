@@ -5,4 +5,4 @@ Exécuter tous les critères d’acceptation de `SPEC.md` et valider `quickstart
 
 ## Acceptance Criteria
 
-## Total Estimated Tokens: 0
+## Total Estimated Tokens: 137

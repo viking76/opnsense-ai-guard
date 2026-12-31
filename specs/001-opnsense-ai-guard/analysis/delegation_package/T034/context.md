@@ -5,4 +5,4 @@ Mesurer la consommation de ressources sur le matériel de référence.
 
 ## Acceptance Criteria
 
-## Total Estimated Tokens: 0
+## Total Estimated Tokens: 1739

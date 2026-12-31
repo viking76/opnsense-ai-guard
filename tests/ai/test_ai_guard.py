@@ -1,0 +1,143 @@
+import io
+import json
+import sys
+import tempfile
+import unittest
+from contextlib import redirect_stdout
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "ai"))
+
+from ai_guard import analysis, cli, storage
+
+
+def make_alert(event_id, timestamp, src_ip, dest_ip, dest_port, signature_id):
+    return {
+        "event_id": event_id,
+        "timestamp": timestamp,
+        "src_ip": src_ip,
+        "dest_ip": dest_ip,
+        "src_port": 40000,
+        "dest_port": dest_port,
+        "proto": "TCP",
+        "alert": {
+            "signature_id": signature_id,
+            "signature": f"Signature {signature_id}",
+            "severity": 2,
+            "action": "allowed",
+        },
+    }
+
+
+class AIGuardTests(unittest.TestCase):
+    def setUp(self):
+        self.tempdir = tempfile.TemporaryDirectory()
+        self.root = Path(self.tempdir.name)
+        self.eve = self.root / "eve.json"
+        self.db = self.root / "ai-guard.sqlite"
+        alerts = [
+            make_alert(f"A{index}", f"2026-01-01T00:00:0{index}Z", "192.0.2.1", "198.51.100.1", 443, 1000)
+            for index in range(5)
+        ]
+        alerts.extend(
+            [
+                make_alert("B1", "2026-01-01T00:01:00Z", "192.0.2.2", "198.51.100.2", 80, 2000),
+                make_alert("B2", "2026-01-01T00:01:01Z", "192.0.2.3", "198.51.100.3", 22, 3000),
+            ]
+        )
+        self.eve.write_text("\n".join(json.dumps(alert) for alert in alerts) + "\n")
+
+    def tearDown(self):
+        self.tempdir.cleanup()
+
+    def run_cli(self, arguments):
+        output = io.StringIO()
+        with redirect_stdout(output):
+            result = cli.main(arguments)
+        return result, output.getvalue()
+
+    def test_process_creates_alerts_and_incident(self):
+        result, output = self.run_cli(["process", "--eve", str(self.eve), "--db", str(self.db)])
+        self.assertEqual(result, 0)
+        summary = json.loads(output)
+        self.assertEqual(summary["ingested"], 7)
+        connection = storage.connect(self.db)
+        self.assertEqual(storage.counts(connection)["alerts"], 7)
+        self.assertGreaterEqual(storage.counts(connection)["incidents"], 1)
+
+    def test_zscore_anomaly_is_detected(self):
+        alerts = []
+        for index in range(10):
+            alerts.append(
+                {
+                    "id": f"H{index}",
+                    "timestamp": f"2026-01-01T00:00:{index:02d}Z",
+                    "src_ip": "192.0.2.10",
+                    "dest_ip": "198.51.100.10",
+                    "dest_port": 443,
+                    "signature_id": 1000,
+                    "signature": "Signature 1000",
+                    "severity": 2,
+                }
+            )
+        for index, src_ip in enumerate(["192.0.2.11", "192.0.2.12", "192.0.2.13", "192.0.2.14", "192.0.2.15"]):
+            alerts.append(
+                {
+                    "id": f"L{index}",
+                    "timestamp": f"2026-01-01T00:01:{index:02d}Z",
+                    "src_ip": src_ip,
+                    "dest_ip": "198.51.100.11",
+                    "dest_port": 80 + index,
+                    "signature_id": 2000 + index,
+                    "signature": f"Signature {2000 + index}",
+                    "severity": 1,
+                }
+            )
+        anomalies = analysis._anomalies(alerts)
+        self.assertTrue(any(anomaly["type"] == "zscore" for anomaly in anomalies))
+
+    def test_validate_updates_entity_and_stores_validation(self):
+        self.run_cli(["process", "--eve", str(self.eve), "--db", str(self.db)])
+        connection = storage.connect(self.db)
+        anomaly = connection.execute("SELECT id FROM anomalies LIMIT 1").fetchone()
+        self.assertIsNotNone(anomaly)
+        result, _ = self.run_cli(
+            [
+                "validate",
+                "--db",
+                str(self.db),
+                "--entity-type",
+                "anomaly",
+                "--entity-id",
+                anomaly["id"],
+                "--action",
+                "confirm",
+                "--decided-by",
+                "test-admin",
+            ]
+        )
+        self.assertEqual(result, 0)
+        self.assertEqual(
+            connection.execute("SELECT COUNT(*) FROM validations").fetchone()[0],
+            1,
+        )
+        status = connection.execute(
+            "SELECT status FROM anomalies WHERE id = ?", (anomaly["id"],)
+        ).fetchone()[0]
+        self.assertEqual(status, "confirmed")
+
+    def test_status_is_unavailable_without_database(self):
+        missing = self.root / "missing.sqlite"
+        result, output = self.run_cli(["status", "--db", str(missing)])
+        self.assertEqual(result, 0)
+        self.assertEqual(json.loads(output)["status"], "unavailable")
+
+    def test_list_incidents_returns_json(self):
+        self.run_cli(["process", "--eve", str(self.eve), "--db", str(self.db)])
+        result, output = self.run_cli(["list-incidents", "--db", str(self.db)])
+        self.assertEqual(result, 0)
+        self.assertGreaterEqual(len(json.loads(output)), 1)
+
+
+if __name__ == "__main__":
+    unittest.main()

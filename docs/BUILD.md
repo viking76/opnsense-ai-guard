@@ -44,5 +44,7 @@ Les scripts shell ou Perl existants d’OPNsense ou de FreeBSD peuvent être ré
 - Le manifeste est `build/manifest.env`, au format `key = value`.
 - `verify` valide les clés, les commits et les options du manifeste.
 - `build --dry-run` affiche les commandes OPNsense sans les exécuter.
+- Les scripts OPNsense sont encapsulés dans `build/scripts/`.
+- Un test vérifie que `build --dry-run` est reproductible.
 - `build` sans `--dry-run` nécessite un hôte FreeBSD et la variable `OPNSENSE_TOOLS_DIR`.
 - Les tests s’exécutent avec `cargo test --manifest-path build/Cargo.toml`.

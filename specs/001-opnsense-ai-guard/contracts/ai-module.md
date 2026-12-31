@@ -4,17 +4,18 @@
 
 ## Purpose
 
-These contracts define the proposed `os-ai-guard` plugin API and the internal AI processing boundary.
+These contracts define the `os-ai-guard` plugin API and the internal AI processing boundary.
 
 ## Plugin API
 
 | Method | Endpoint | Purpose |
 |---|---|---|
-| `GET` | `/api/os_ai_guard/status` | AI service and plugin status |
-| `GET` | `/api/os_ai_guard/anomalies` | List anomalies with status and limit filters |
-| `GET` | `/api/os_ai_guard/incidents` | List incidents with status and limit filters |
-| `POST` | `/api/os_ai_guard/validate` | Confirm or dismiss an anomaly or incident |
-| `POST` | `/api/os_ai_guard/settings/set` | Update AI Guard settings as administrator |
+| `GET` | `/api/ai_guard/analysis/status` | AI service and plugin status |
+| `GET` | `/api/ai_guard/analysis/anomalies` | List anomalies with status and limit filters |
+| `GET` | `/api/ai_guard/analysis/incidents` | List incidents with status and limit filters |
+| `POST` | `/api/ai_guard/analysis/validate` | Confirm or dismiss an anomaly or incident |
+| `GET` | `/api/ai_guard/general/get` | Read AI Guard settings |
+| `POST` | `/api/ai_guard/general/set` | Update AI Guard settings as administrator |
 
 ## Validation payload
 
